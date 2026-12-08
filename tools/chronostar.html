@@ -38,9 +38,10 @@ DATA SOURCES:
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChronoStar - Stellar Age Analysis</title>
+    <title>ChronoStar — Soares-Furtado Research Group</title>
+    <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png" />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
     <link
@@ -56,22 +57,27 @@ DATA SOURCES:
 
     <style>
       :root {
-        --bg-primary: #0a0e17;
-        --bg-secondary: #111827;
-        --bg-tertiary: #1f2937;
-        --text-primary: #f0f4f8;
-        --text-secondary: #94a3b8;
-        --text-muted: #64748b;
-        --accent-blue: #3b82f6;
-        --accent-cyan: #22d3ee;
-        --accent-purple: #a78bfa;
-        --accent-orange: #fb923c;
-        --accent-green: #4ade80;
-        --accent-red: #f87171;
-        --border-color: #374151;
-        --success: #10b981;
-        --warning: #f59e0b;
-        --error: #ef4444;
+        /* Matches msoaresfurtado.com/styles.css */
+        --bg-primary: #f7f3eb;
+        --bg-secondary: #fcf8f0;
+        --bg-tertiary: #f3ede2;
+        --bg-input: #fffdf8;
+        --text-primary: #1a1b1c;
+        --text-secondary: #4a4a4a;
+        --text-muted: #7d7568;
+        --accent-blue: #465ab0;
+        --accent-cyan: #a33d69;
+        --accent-purple: #6b4c8a;
+        --accent-orange: #b0602a;
+        --accent-green: #4f7a4a;
+        --accent-red: #b03a2e;
+        --border-color: #e0dbce;
+        --rule-color: rgba(163, 61, 105, 0.4);
+        --success: #4f7a4a;
+        --warning: #9a6a14;
+        --error: #a8322a;
+        --serif: "Spectral", Georgia, "Times New Roman", serif;
+        --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
       }
 
       * {
@@ -81,7 +87,7 @@ DATA SOURCES:
       }
 
       body {
-        font-family: "IBM Plex Sans", -apple-system, sans-serif;
+        font-family: var(--serif);
         background: var(--bg-primary);
         color: var(--text-primary);
         min-height: 100vh;
@@ -101,11 +107,11 @@ DATA SOURCES:
           radial-gradient(1px 1px at 50px 160px, rgba(255, 255, 255, 0.6), transparent),
           radial-gradient(1px 1px at 90px 40px, rgba(255, 255, 255, 0.4), transparent),
           radial-gradient(1px 1px at 130px 80px, rgba(255, 255, 255, 0.7), transparent),
-          radial-gradient(1.5px 1.5px at 160px 120px, rgba(34, 211, 238, 0.9), transparent),
+          radial-gradient(1.5px 1.5px at 160px 120px, rgba(163, 61, 105, 0.9), transparent),
           radial-gradient(1px 1px at 200px 50px, rgba(255, 255, 255, 0.5), transparent),
           radial-gradient(1px 1px at 250px 180px, rgba(255, 255, 255, 0.6), transparent),
           radial-gradient(1px 1px at 300px 90px, rgba(255, 255, 255, 0.4), transparent),
-          radial-gradient(1.5px 1.5px at 350px 140px, rgba(167, 139, 250, 0.8), transparent);
+          radial-gradient(1.5px 1.5px at 350px 140px, rgba(107, 76, 138, 0.8), transparent);
         background-size: 400px 200px;
         pointer-events: none;
         z-index: -1;
@@ -183,7 +189,7 @@ DATA SOURCES:
         width: 100%;
         padding: 0.65rem 0.85rem;
         font-size: 0.95rem;
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
         background: var(--bg-tertiary);
         border: 1px solid var(--border-color);
         border-radius: 6px;
@@ -195,7 +201,7 @@ DATA SOURCES:
       .input-field select:focus {
         outline: none;
         border-color: var(--accent-cyan);
-        box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+        box-shadow: 0 0 0 3px rgba(163, 61, 105, 0.15);
       }
 
       .input-field input::placeholder {
@@ -222,7 +228,7 @@ DATA SOURCES:
 
       .btn-primary:hover:not(:disabled) {
         transform: translateY(-1px);
-        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        box-shadow: 0 4px 20px rgba(70, 90, 176, 0.4);
       }
 
       .btn-primary:disabled {
@@ -255,7 +261,7 @@ DATA SOURCES:
         padding: 0.7rem;
         background: var(--bg-tertiary);
         border-radius: 6px;
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
         font-size: 0.8rem;
         display: none;
       }
@@ -396,7 +402,7 @@ DATA SOURCES:
       }
 
       .info-item .value {
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
         font-size: 0.9rem;
         color: var(--text-primary);
       }
@@ -447,7 +453,7 @@ DATA SOURCES:
         width: 100%;
         border-collapse: collapse;
         font-size: 0.85rem;
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
       }
 
       .data-table th {
@@ -473,7 +479,7 @@ DATA SOURCES:
       }
 
       .data-table .target-row {
-        background: rgba(34, 211, 238, 0.1);
+        background: rgba(163, 61, 105, 0.1);
       }
 
       .badge {
@@ -485,7 +491,7 @@ DATA SOURCES:
       }
 
       .badge-info {
-        background: rgba(59, 130, 246, 0.2);
+        background: rgba(70, 90, 176, 0.2);
         color: var(--accent-blue);
       }
 
@@ -515,22 +521,22 @@ DATA SOURCES:
       }
 
       .youth-indicator-panel.li-panel {
-        background: rgba(251, 146, 60, 0.1);
+        background: rgba(176, 96, 42, 0.1);
         border-left-color: var(--accent-orange);
       }
 
       .youth-indicator-panel.prot-panel {
-        background: rgba(34, 197, 94, 0.1);
+        background: rgba(79, 122, 74, 0.1);
         border-left-color: var(--accent-green);
       }
 
       .youth-indicator-panel.rhk-panel {
-        background: rgba(168, 85, 247, 0.1);
+        background: rgba(107, 76, 138, 0.1);
         border-left-color: var(--accent-purple);
       }
 
       .youth-indicator-panel.lx-panel {
-        background: rgba(34, 211, 238, 0.1);
+        background: rgba(163, 61, 105, 0.1);
         border-left-color: var(--accent-cyan);
       }
 
@@ -572,7 +578,7 @@ DATA SOURCES:
       }
 
       .youth-item .value {
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
         font-weight: 500;
       }
 
@@ -743,9 +749,9 @@ DATA SOURCES:
         padding: 0.35rem 0.6rem;
         font-size: 0.7rem;
         font-weight: 500;
-        font-family: "IBM Plex Sans", -apple-system, sans-serif;
-        background: rgba(167, 139, 250, 0.15);
-        border: 1px solid rgba(167, 139, 250, 0.4);
+        font-family: var(--serif);
+        background: rgba(107, 76, 138, 0.15);
+        border: 1px solid rgba(107, 76, 138, 0.4);
         border-radius: 4px;
         color: var(--accent-purple);
         cursor: pointer;
@@ -759,12 +765,12 @@ DATA SOURCES:
       }
 
       .advanced-toggle:hover {
-        background: rgba(167, 139, 250, 0.25);
+        background: rgba(107, 76, 138, 0.25);
         border-color: var(--accent-purple);
       }
 
       .advanced-toggle.expanded {
-        background: rgba(167, 139, 250, 0.25);
+        background: rgba(107, 76, 138, 0.25);
         border-color: var(--accent-purple);
       }
 
@@ -813,7 +819,7 @@ DATA SOURCES:
 
       .aladin-fov-info .fov-value {
         color: var(--accent-cyan);
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--mono);
       }
 
       .external-links {
@@ -882,29 +888,29 @@ DATA SOURCES:
         font-size: 0.7rem;
         gap: 0.3rem;
         border-radius: 4px;
-        background: rgba(59, 130, 246, 0.15);
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        background: rgba(70, 90, 176, 0.15);
+        border: 1px solid rgba(70, 90, 176, 0.3);
         color: var(--accent-blue);
       }
 
       .action-buttons .btn-small:hover:not(:disabled) {
-        background: rgba(59, 130, 246, 0.25);
+        background: rgba(70, 90, 176, 0.25);
         border-color: var(--accent-blue);
       }
 
       .action-buttons .btn-small#btn-comoving {
-        background: rgba(167, 139, 250, 0.15);
-        border: 1px solid rgba(167, 139, 250, 0.4);
+        background: rgba(107, 76, 138, 0.15);
+        border: 1px solid rgba(107, 76, 138, 0.4);
         color: var(--accent-purple);
       }
 
       .action-buttons .btn-small#btn-comoving:hover:not(:disabled) {
-        background: rgba(167, 139, 250, 0.25);
+        background: rgba(107, 76, 138, 0.25);
         border-color: var(--accent-purple);
       }
 
       .exoplanet-alert {
-        background: rgba(251, 191, 36, 0.15);
+        background: rgba(154, 106, 20, 0.15);
         border: 1px solid var(--accent-orange);
         border-radius: 8px;
         padding: 1rem;
@@ -921,7 +927,7 @@ DATA SOURCES:
       }
 
       .tess-info {
-        background: rgba(59, 130, 246, 0.1);
+        background: rgba(70, 90, 176, 0.1);
         border: 1px solid var(--accent-blue);
         border-radius: 6px;
         padding: 0.7rem;
@@ -934,29 +940,117 @@ DATA SOURCES:
         font-size: 0.85rem;
         margin-bottom: 0.25rem;
       }
+
+      /* ===== Site theme (msoaresfurtado.com) ===== */
+      body { font-family: var(--serif); font-weight: 400; font-size: 15px; background: var(--bg-primary); }
+      body::before { display: none; }
+      .container {
+        max-width: 1180px; padding: 25px 32px 40px; background: var(--bg-secondary);
+        border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); min-height: 100vh;
+      }
+      a { color: var(--accent-blue); }
+      a:hover { color: var(--accent-cyan); }
+
+      /* shared site nav (header.html) */
+      .header { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 0;
+        border-top: 1px solid var(--rule-color); border-bottom: 1px solid var(--rule-color); font-size: 14px; letter-spacing: 0.5px; }
+      .header a { color: var(--accent-blue); padding: 4px 10px; border-radius: 3px; text-decoration: none; transition: all 0.2s ease; }
+      .header a:hover { background: #f8f4ec; color: var(--accent-cyan); }
+      .header a.current { font-weight: 700; color: var(--accent-cyan); background: #f8f4ec; }
+      .nav-sep { color: var(--border-color); }
+
+      header.tool-header { display: flex; align-items: center; gap: 22px; text-align: left;
+        margin: 26px 0 18px; padding: 0 0 18px; border-bottom: 1px solid var(--rule-color); }
+      .tool-mark { flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--accent-cyan);
+        background: url('https://msoaresfurtado.com/chronostar-tool-watercolor.png') center / contain no-repeat; }
+      h1 { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; letter-spacing: 0; color: var(--accent-cyan);
+        background: none; -webkit-text-fill-color: currentColor; margin: 0 0 4px; }
+      .subtitle { font-size: 1rem; font-weight: 300; color: var(--text-secondary); max-width: 60ch; }
+
+      .search-section { background: transparent; border: none; border-radius: 0; padding: 0; margin-bottom: 22px; }
+      .input-field label { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 0.95rem;
+        font-weight: 600; color: var(--accent-cyan); margin-bottom: 6px; }
+      .input-field input, .input-field select { background: var(--bg-input); border-radius: 4px; font-size: 1.05rem; font-family: var(--serif); }
+      .input-field input:focus, .input-field select:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(163, 61, 105, 0.12); }
+
+      .btn { font-family: var(--serif); border-radius: 4px; font-weight: 600; }
+      .btn-primary { background: var(--accent-cyan); color: #fff; }
+      .btn-primary:hover:not(:disabled) { background: #8a2f57; transform: none; box-shadow: none; }
+      .btn-primary .icon { width: 16px; height: 16px; }
+      .btn-secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-color); }
+      .btn-secondary:hover:not(:disabled) { background: var(--bg-tertiary); border-color: var(--rule-color); }
+      .action-buttons .btn-small, .action-buttons .btn-small#btn-comoving, #btn-youth, #btn-comoving {
+        background: var(--bg-input) !important; border: 1px solid var(--rule-color) !important; color: var(--accent-cyan) !important; }
+      .action-buttons .btn-small:hover:not(:disabled) { background: rgba(163, 61, 105, 0.06) !important; }
+      .advanced-toggle { background: transparent; border: 1px dashed var(--border-color); color: var(--text-secondary); }
+      .advanced-toggle:hover { color: var(--accent-cyan); border-color: var(--rule-color); background: transparent; }
+
+      .status-bar { background: transparent; border-left: 2px solid var(--rule-color); border-radius: 0;
+        padding: 6px 12px; font-family: var(--serif); font-size: 0.92rem; }
+      .status-bar .status-text { color: var(--text-secondary); }
+      .status-bar.error { border-left-color: var(--error); background: rgba(168, 50, 42, 0.05); }
+      .status-bar.error .status-text { color: var(--error); }
+      .status-bar.success .status-text { color: var(--success); }
+
+      .walking-loader { height: 2px; margin: 0 0 10px; background: transparent; position: relative; overflow: hidden; }
+      .walking-loader.active::after { content: ""; position: absolute; inset: 0; width: 30%;
+        background: var(--accent-cyan); opacity: 0.6; animation: chronoSweep 1.6s ease-in-out infinite; }
+      @keyframes chronoSweep { 0% { left: -30%; } 100% { left: 100%; } }
+
+      .panel { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 6px; }
+      .panel-header { background: transparent; border-bottom: 1px solid var(--rule-color); padding: 10px 14px 6px; }
+      .panel-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--accent-cyan); }
+      .panel-title .icon { display: none; }
+      .panel-body { padding: 12px 14px; }
+      .info-item .label { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+      .youth-indicator-panel, .youth-indicator-panel.li-panel, .youth-indicator-panel.prot-panel,
+      .youth-indicator-panel.rhk-panel, .youth-indicator-panel.lx-panel {
+        background: transparent; border: none; border-top: 1px solid var(--border-color); border-radius: 0; padding: 10px 2px 4px; }
+      .youth-indicator-panel:first-child { border-top: none; padding-top: 2px; }
+      .youth-indicators-grid { gap: 4px; }
+      .no-data { text-align: left; padding: 4px 0; font-size: 0.9rem; }
+      .youth-indicator-panel h4 { font-family: var(--serif); font-weight: 600; }
+      .youth-item { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 3px; }
+      .data-table th { font-family: var(--serif); background: var(--bg-tertiary); color: var(--accent-cyan); }
+      .data-table tr:hover td { background: rgba(163, 61, 105, 0.04); }
+      .badge { border-radius: 999px; }
+      #aladin-lite-div { border-radius: 4px; border: 1px solid var(--border-color); }
+
+      footer.tool-footer { padding-left: 0; padding-right: 0; padding-bottom: 0; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule-color);
+        text-align: left; font-size: 0.88rem; color: var(--text-muted); }
+      footer.tool-footer p + p { margin-top: 6px; }
+      footer.tool-footer a { color: var(--accent-blue); text-decoration: underline; }
+      @media (max-width: 640px) {
+        .container { padding: 18px 16px 30px; }
+        .input-field { min-width: 0; }
+        header.tool-header { gap: 14px; }
+        .tool-mark { width: 64px; height: 64px; }
+      }
     </style>
   </head>
 
   <body>
     <div class="container">
-      <header>
-        <h1>ChronoStar</h1>
-        <p class="subtitle">Stellar age analysis via youth indicators, kinematics, & CMD position</p>
+      <div id="header-container"></div>
+      <header class="tool-header">
+        <div class="tool-mark" aria-hidden="true"></div>
+        <div>
+          <h1>ChronoStar</h1>
+          <p class="subtitle">How old is this star? Lithium, rotation, activity, kinematics and its place on the CMD, gathered from Gaia DR3, SIMBAD and VizieR for a single target.</p>
+        </div>
       </header>
 
       <!-- Search Section -->
       <section class="search-section">
-        <div class="walking-loader" id="walking-loader">
-          <span class="walking-emoji">🛰️</span>
-        </div>
+        <div class="walking-loader" id="walking-loader" aria-hidden="true"></div>
 
         <div class="input-group">
           <div class="input-field">
-            <label for="target-id">Target (Gaia DR3 ID or SIMBAD Name)</label>
+            <label for="target-id">Target name or Gaia DR3 source ID</label>
             <input
               type="text"
               id="target-id"
-              placeholder="e.g., 2007420940415412352, TOI 811, HD 63433, TOI-5882"
+              placeholder="e.g. K2-33, TOI-811, HD 63433, or a Gaia DR3 source ID"
             />
           </div>
           <button class="btn btn-primary" id="search-btn" onclick="runSearch()">
@@ -1038,7 +1132,7 @@ DATA SOURCES:
                     class="btn btn-secondary btn-small"
                     id="btn-youth"
                     onclick="searchYouthIndicators()"
-                    style="background: rgba(74, 222, 128, 0.15); border-color: rgba(74, 222, 128, 0.4); color: var(--accent-green);"
+                    style="background: rgba(79, 122, 74, 0.15); border-color: rgba(79, 122, 74, 0.4); color: var(--accent-green);"
                     >
                     <svg
                       width="14"
@@ -1056,7 +1150,7 @@ DATA SOURCES:
                     class="btn btn-secondary btn-small"
                     id="btn-comoving"
                     onclick="runComovingSearch()"
-                    style="background: rgba(167, 139, 250, 0.15); border-color: rgba(167, 139, 250, 0.4); color: var(--accent-purple);"
+                    style="background: rgba(107, 76, 138, 0.15); border-color: rgba(107, 76, 138, 0.4); color: var(--accent-purple);"
                   >
                     <svg
                       width="14"
@@ -1362,29 +1456,20 @@ DATA SOURCES:
       </section>
       <!-- END results-section -->
 
-      <footer>
+      <footer class="tool-footer">
         <p>
-          Made for the <a href="https://msoaresfurtado.com" target="_blank">Soares-Furtado Research Group</a>,
-          UW-Madison
+          Comoving search follows <a href="https://github.com/adamkraus/Comove" target="_blank">FriendFinder</a>;
+          if you use it, please cite <a href="https://ui.adsabs.harvard.edu/abs/2021AJ....161..171T" target="_blank">Tofflemire et al. (2021)</a>.
         </p>
-        <p style="margin-top: 0.5rem">
-          Comoving search inspired by <a href="https://github.com/adamkraus/Comove" target="_blank">FriendFinder</a>
-          | Please cite:
-          <a href="https://ui.adsabs.harvard.edu/abs/2021AJ....161..171T" target="_blank">Tofflemire et al. (2021)</a>
-        </p>
-        <p style="margin-top: 0.5rem; color: var(--text-muted)">
-          Data from
-          <a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=I/355/gaiadr3" target="_blank">Gaia DR3</a>,
-          <a href="https://simbad.cds.unistra.fr/" target="_blank">SIMBAD</a>,
-          <a href="https://vizier.cds.unistra.fr/" target="_blank">VizieR</a>
-          | Isochrones from <a href="http://stev.oapd.inaf.it/cmd" target="_blank">PARSEC</a>
-        </p>
-        <p style="margin-top: 0.5rem; color: var(--text-muted)">
-          Built with <a href="https://plotly.com/javascript/" target="_blank">Plotly.js</a> and
-          <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank">Aladin Lite</a> | All queries run
-          client-side in JavaScript
+        <p>
+          Data from <a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=I/355/gaiadr3" target="_blank">Gaia DR3</a>,
+          <a href="https://simbad.cds.unistra.fr/" target="_blank">SIMBAD</a> and <a href="https://vizier.cds.unistra.fr/" target="_blank">VizieR</a>;
+          isochrones from <a href="http://stev.oapd.inaf.it/cmd" target="_blank">PARSEC</a>. Plots by
+          <a href="https://plotly.com/javascript/" target="_blank">Plotly</a>, sky view by
+          <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank">Aladin Lite</a>. Every query runs in your browser.
         </p>
       </footer>
+      <div id="footer-container"></div>
     </div>
 
   <script src="chronostar-gaia.js"></script>
@@ -1438,19 +1523,19 @@ DATA SOURCES:
 
     const gyroClusterData = {
       pleiades: {
-        age: 150, label: 'Pleiades (150 Myr)', color: '#3b82f6',
+        age: 150, label: 'Pleiades (150 Myr)', color: '#465ab0',
         teff: [6500, 6200, 5900, 5600, 5300, 5000, 4700, 4400, 4100, 3800, 3500, 3200],
         prot: [0.5, 1.2, 2.0, 3.2, 4.5, 6.0, 7.5, 8.5, 7.0, 4.0, 1.8, 0.6],
         scatter: [0.2, 0.4, 0.6, 0.9, 1.2, 1.5, 1.8, 2.2, 2.5, 2.0, 1.0, 0.4]
       },
       ngc3532: {
-        age: 300, label: 'NGC 3532 (300 Myr)', color: '#eab308',
+        age: 300, label: 'NGC 3532 (300 Myr)', color: '#c08a1e',
         teff: [6500, 6200, 5900, 5600, 5300, 5000, 4700, 4400, 4100, 3800, 3500, 3200],
         prot: [2.0, 3.5, 5.0, 7.0, 8.5, 10.0, 11.0, 11.5, 10.0, 6.5, 3.5, 1.5],
         scatter: [0.5, 0.7, 0.9, 1.1, 1.4, 1.6, 1.9, 2.2, 2.5, 2.0, 1.3, 0.8]
       },
       ngc6811: {
-        age: 1000, label: 'NGC 6811 (1 Gyr)', color: '#f97316',
+        age: 1000, label: 'NGC 6811 (1 Gyr)', color: '#b0602a',
         teff: [6500, 6200, 5900, 5600, 5300, 5000, 4700, 4400, 4100, 3800, 3500, 3200],
         prot: [5.0, 8.0, 11.0, 13.5, 15.0, 15.5, 15.0, 14.0, 12.0, 8.0, 4.0, 2.0],
         scatter: [0.8, 1.0, 1.3, 1.6, 1.9, 2.1, 2.3, 2.6, 3.0, 2.5, 1.5, 1.0]
@@ -1589,12 +1674,12 @@ DATA SOURCES:
 
   // Get temperature classification and color
   function getTeqClassification(teq) {
-    if (teq < 200) return { class: 'teq-cold', label: 'Cold', color: '#60A5FA' };
-    if (teq < 273) return { class: 'teq-cool', label: 'Cool', color: '#34D399' };
-    if (teq < 373) return { class: 'teq-habitable-zone', label: 'Potentially Habitable', color: '#22C55E' };
-    if (teq < 500) return { class: 'teq-warm', label: 'Warm', color: '#FBBF24' };
-    if (teq < 800) return { class: 'teq-hot', label: 'Hot', color: '#F97316' };
-    return { class: 'teq-very-hot', label: 'Very Hot', color: '#EF4444' };
+    if (teq < 200) return { class: 'teq-cold', label: 'Cold', color: '#465ab0' };
+    if (teq < 273) return { class: 'teq-cool', label: 'Cool', color: '#4f7a4a' };
+    if (teq < 373) return { class: 'teq-habitable-zone', label: 'Potentially Habitable', color: '#4f7a4a' };
+    if (teq < 500) return { class: 'teq-warm', label: 'Warm', color: '#c08a1e' };
+    if (teq < 800) return { class: 'teq-hot', label: 'Hot', color: '#b0602a' };
+    return { class: 'teq-very-hot', label: 'Very Hot', color: '#c0392b' };
   }
 
   // Show Teq plot for all planets in the system
@@ -1611,7 +1696,7 @@ DATA SOURCES:
       plotEl.style.display = 'block';
 
       const plottablePlanets = exoplanetData.planets.filter(p => p.pl_orbsmax && p.pl_rade);
-      const planetColors = ['#ef4444', '#22d3ee', '#a78bfa', '#4ade80', '#fb923c'];
+      const planetColors = ['#c0392b', '#a33d69', '#6b4c8a', '#4f7a4a', '#b0602a'];
 
       // Build per-planet albedo inputs
       let albedoInputsHtml = plottablePlanets.map((p, i) => `
@@ -1693,7 +1778,7 @@ DATA SOURCES:
         xref: 'paper', yref: 'y',
         x0: 0, x1: 1,
         y0: 200, y1: 320,
-        fillcolor: 'rgba(34, 197, 94, 0.15)',
+        fillcolor: 'rgba(79, 122, 74, 0.15)',
         line: { width: 0 },
         layer: 'below'
       };
@@ -1704,7 +1789,7 @@ DATA SOURCES:
         xref: 'x', yref: 'paper',
         x0: 1.25, x1: 4,
         y0: 0, y1: 1,
-        fillcolor: 'rgba(167, 139, 250, 0.12)',
+        fillcolor: 'rgba(107, 76, 138, 0.12)',
         line: { width: 0 },
         layer: 'below'
       };
@@ -1727,7 +1812,7 @@ DATA SOURCES:
       });
 
       // Target system planets - each as separate trace for legend
-      const planetColors = ['#ef4444', '#22d3ee', '#a78bfa', '#4ade80', '#fb923c'];
+      const planetColors = ['#c0392b', '#a33d69', '#6b4c8a', '#4f7a4a', '#b0602a'];
 
       plottablePlanets.forEach((p, i) => {
         const albedo = albedos[i];
@@ -1751,9 +1836,9 @@ DATA SOURCES:
       });
 
       const layout = {
-        paper_bgcolor: '#ffffff',
+        paper_bgcolor: '#fcf8f0',
         plot_bgcolor: '#ffffff',
-        font: { color: '#1a1a2e', family: 'IBM Plex Sans', size: 11 },
+        font: { color: '#1a1b1c', family: 'Spectral, Georgia, serif', size: 11 },
         xaxis: {
           title: 'Radius [R⊕]',
           range: [0.5, 20],
@@ -1774,7 +1859,7 @@ DATA SOURCES:
             x: 14.5, y: 260,
             text: 'Habitable Zone',
             showarrow: false,
-            font: { size: 9, color: 'rgba(34, 197, 94, 0.8)' },
+            font: { size: 9, color: 'rgba(79, 122, 74, 0.8)' },
             xanchor: 'right'
           },
         ],
@@ -1838,15 +1923,15 @@ DATA SOURCES:
         y: [galactic.b],
         mode: 'markers',
         name: targetData?._resolvedName || 'Target',
-        marker: { size: 16, color: '#ef4444', symbol: 'star', line: { color: '#000', width: 2 } },
+        marker: { size: 16, color: '#c0392b', symbol: 'star', line: { color: '#000', width: 2 } },
         hovertemplate: `<b>${targetData?._resolvedName || 'Target'}</b><br>l = ${galactic.l.toFixed(2)}°<br>b = ${galactic.b.toFixed(2)}°<extra></extra>`
       }
     ];
 
     const layout = {
-      paper_bgcolor: '#1a1a2e',
+      paper_bgcolor: '#fcf8f0',
       plot_bgcolor: '#0f0f1a',
-      font: { color: '#f0f4f8', family: 'IBM Plex Sans' },
+      font: { color: '#1a1b1c', family: 'Spectral, Georgia, serif' },
       images: [{
         source: 'https://raw.githubusercontent.com/msoaresfurtado/WebPage/main/tools/MW_edgeon_edr3_unannotate.jpg',
         xref: 'x', yref: 'y',
@@ -1858,7 +1943,7 @@ DATA SOURCES:
       }],
       xaxis: { title: { text: 'Galactic Longitude l (°)', font: { size: 12 } }, range: [180, -180], dtick: 60, showgrid: false, zeroline: false, showticklabels: false },
       yaxis: { title: { text: 'Galactic Latitude b (°)', font: { size: 12 } }, range: [-90, 90], dtick: 30, showgrid: false, zeroline: false, showticklabels: false, scaleanchor: 'x', scaleratio: 0.5 },
-      legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(0, 0, 0, 0.5)', font: { size: 10 } },
+      legend: { x: 0.01, y: 0.99, bgcolor: 'rgba(0, 0, 0, 0.5)', font: { size: 10, color: '#f7f3eb' } },
       margin: { t: 10, r: 20, b: 10, l: 45 },
     };
 
@@ -1905,193 +1990,195 @@ DATA SOURCES:
   }
 
   // =========================
-  // SIMBAD resolveIdentifier()
-  // - NOW picks closest SIMBAD match
+  // Name resolution
+  // 1) Sesame (CDS, with CfA mirror): returns position, proper motion and Gaia DR3 alias in one call
+  // 2) SIMBAD TAP (original method) if Sesame is unreachable
+  // 3) Gaia cone search at the proper-motion-corrected (J2016.0) position if no Gaia DR3 alias exists
   // =========================
-  async function resolveIdentifier(input) {
-    const cleaned = input.trim();
+  const SESAME_MIRRORS = [
+    'https://cds.unistra.fr/cgi-bin/nph-sesame/-oxpI/SNV?',
+    'https://vizier.cfa.harvard.edu/viz-bin/nph-sesame/-oxpI/SNV?'
+  ];
+  const SIMBAD_TAP_MIRRORS = [
+    'https://simbad.cds.unistra.fr/simbad/sim-tap/sync',
+    'https://simbad.harvard.edu/simbad/sim-tap/sync'
+  ];
 
-    // Gaia DR3 prefix
+  async function fetchWithTimeout(url, opts = {}, ms = 8000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+      return await fetch(url, { ...opts, credentials: 'omit', signal: controller.signal });
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function nameVariants(cleaned) {
+    const variants = [cleaned];
+    const add = (...v) => v.forEach(x => { if (!variants.includes(x)) variants.push(x); });
+    const prefixed = [
+      [/^TOI[-\s]*(\d+(?:\.\d+)?)$/i, n => [`TOI-${n}`, `TOI ${n}`]],
+      [/^TIC[-\s]*(\d+)$/i, n => [`TIC ${n}`]],
+      [/^HD[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`HD ${n}${l ? ' ' + l : ''}`]],
+      [/^HIP[-\s]*(\d+)$/i, n => [`HIP ${n}`]],
+      [/^EPIC[-\s]*(\d+)$/i, n => [`EPIC ${n}`]],
+      [/^KELT[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`KELT-${n}${l}`, `KELT-${n} ${l}`.trim()]],
+      [/^K2[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`K2-${n}${l}`, `K2-${n} ${l}`.trim()]],
+      [/^WASP[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`WASP-${n}${l}`, `WASP-${n} ${l}`.trim()]],
+      [/^HAT[-\s]*P[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`HAT-P-${n}${l}`, `HAT-P-${n} ${l}`.trim()]],
+      [/^Kepler[-\s]*(\d+)\s*([A-Za-z]?)$/i, (n, l) => [`Kepler-${n}${l}`, `Kepler-${n} ${l}`.trim()]],
+      [/^KOI[-\s]*(\d+(?:\.\d+)?)$/i, n => [`KOI-${n}`]]
+    ];
+    for (const [re, fn] of prefixed) {
+      const m = cleaned.match(re);
+      if (m) add(...fn(m[1], m[2] || ''));
+    }
+    // A trailing planet letter ("K2-133 b") should resolve to the host star
+    const planet = cleaned.match(/^(.*\d)\s*([b-i])$/);
+    if (planet) add(planet[1].trim());
+    return variants;
+  }
+
+  // Propagate a J2000 SIMBAD position to the Gaia DR3 epoch (J2016.0)
+  function toGaiaEpoch(ra, dec, pmra, pmdec) {
+    if (!Number.isFinite(pmra) || !Number.isFinite(pmdec)) return { ra, dec };
+    const dt = 16.0;
+    const cosd = Math.cos(dec * Math.PI / 180) || 1e-6;
+    return { ra: ra + (pmra * dt) / 3.6e6 / cosd, dec: dec + (pmdec * dt) / 3.6e6 };
+  }
+
+  async function sesameLookup(name) {
+    let reachable = false;
+    for (const base of SESAME_MIRRORS) {
+      try {
+        const resp = await fetchWithTimeout(base + encodeURIComponent(name), {}, 8000);
+        if (!resp.ok) continue;
+        const xml = new DOMParser().parseFromString(await resp.text(), 'text/xml');
+        reachable = true;
+        const r = [...xml.querySelectorAll('Resolver')].find(n => n.querySelector('jradeg'));
+        if (!r) return { reachable, hit: null };
+        const num = sel => { const v = parseFloat(r.querySelector(sel)?.textContent); return Number.isFinite(v) ? v : null; };
+        const aliases = [...r.querySelectorAll('alias')].map(a => a.textContent.trim());
+        const gaiaAlias = aliases.find(a => /^Gaia DR3\s+\d+$/.test(a));
+        return {
+          reachable,
+          hit: {
+            name: (r.querySelector('oname')?.textContent || name).replace(/\s+/g, ' ').trim(),
+            ra: num('jradeg'), dec: num('jdedeg'), pmra: num('pmRA'), pmdec: num('pmDE'),
+            gaiaId: gaiaAlias ? gaiaAlias.match(/(\d+)$/)[1] : null
+          }
+        };
+      } catch (e) {
+        console.warn(`[Resolve] Sesame mirror failed (${base}):`, e.message);
+      }
+    }
+    return { reachable, hit: null };
+  }
+
+  async function simbadTap(query) {
+    let lastErr = null;
+    for (const url of SIMBAD_TAP_MIRRORS) {
+      try {
+        const body = new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'json', QUERY: query });
+        const resp = await fetchWithTimeout(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }, 10000);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const text = await resp.text();
+        return JSON.parse(text.replace(/([:\[,]\s*)(\d{16,})(\s*[,\}\]])/g, '$1"$2"$3'));
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr || new Error('SIMBAD unavailable');
+  }
+
+  async function simbadLookup(variants) {
+    const list = variants.map(v => `'${v.replace(/'/g, "''")}'`).join(',');
+    const q = `SELECT b.main_id, b.ra, b.dec, b.pmra, b.pmdec,
+                 (SELECT TOP 1 i2.id FROM ident AS i2 WHERE i2.oidref = b.oid AND i2.id LIKE 'Gaia DR3 %') AS gaia
+               FROM ident AS i JOIN basic AS b ON b.oid = i.oidref
+               WHERE i.id IN (${list})`;
+    const d = await simbadTap(q);
+    if (!d.data || d.data.length === 0) return null;
+    const row = d.data[0];
+    const gaia = row[5] ? String(row[5]).match(/(\d+)$/) : null;
+    return { name: String(row[0]).replace(/\s+/g, ' ').trim(), ra: Number(row[1]), dec: Number(row[2]),
+             pmra: row[3] == null ? null : Number(row[3]), pmdec: row[4] == null ? null : Number(row[4]),
+             gaiaId: gaia ? gaia[1] : null };
+  }
+
+  async function coneGaiaAround(ra, dec, radiusArcsec = 3) {
+    const radiusDeg = radiusArcsec / 3600;
+    const q = `
+      SELECT source_id, ra, dec, phot_g_mean_mag,
+             DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', ${ra}, ${dec})) AS dist
+      FROM gaiadr3.gaia_source
+      WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', ${ra}, ${dec}, ${radiusDeg}))
+      ORDER BY dist ASC
+    `;
+    const r = await queryGaia(q);
+    if (!r.data || r.data.length === 0) return null;
+    const cols = r.metadata.map(m => m.name);
+    const row = r.data[0];
+    return { gaiaId: String(row[cols.indexOf('source_id')]), sepArcsec: Number(row[cols.indexOf('dist')]) * 3600 };
+  }
+
+  class ResolveError extends Error {}
+
+  async function resolveIdentifier(input) {
+    const cleaned = input.trim().replace(/\s+/g, ' ');
+
     const gaiaMatch = cleaned.match(/^Gaia\s*DR3\s*(\d+)$/i);
     if (gaiaMatch) return { gaiaId: gaiaMatch[1], resolvedName: null, ra: null, dec: null };
-
-    // Raw Gaia source_id
     if (/^\d{15,25}$/.test(cleaned)) return { gaiaId: cleaned, resolvedName: null, ra: null, dec: null };
-
-    const simbadUrl = 'https://simbad.cds.unistra.fr/simbad/sim-tap/sync';
-
-    // Build name variants (same as before)
-    const variants = [cleaned];
-
-    const toiMatch = cleaned.match(/^TOI[-\s]*(\d+\.?\d*)$/i);
-    if (toiMatch) variants.push(`TOI-${toiMatch[1]}`, `TOI ${toiMatch[1]}`, `TOI${toiMatch[1]}`);
-
-    const ticMatch = cleaned.match(/^TIC[\\s\\-]*(\\d+)$/i);
-    if (ticMatch) variants.push(`TIC-${ticMatch[1]}`, `TIC ${ticMatch[1]}`, `TIC${ticMatch[1]}`);
-
-    const hdMatch = cleaned.match(/^HD\s*(\d+)$/i);
-    if (hdMatch) variants.push(`HD ${hdMatch[1]}`, `HD${hdMatch[1]}`);
-
-    const keltMatch = cleaned.match(/^KELT[-\s]*(\d+[A-Za-z]?)$/i);
-    if (keltMatch) variants.push(`KELT-${keltMatch[1]}`, `KELT ${keltMatch[1]}`, `KELT${keltMatch[1]}`);
-
-    // K2 targets (e.g., K2-33, K2 33, K233, K2-288B, K2-288 B)
-    const k2Match = cleaned.match(/^K2[-\s]*(\d+)\s*([A-Za-z]?)$/i);
-    if (k2Match) {
-      const num = k2Match[1];
-      const letter = k2Match[2] || '';
-      variants.push(`K2-${num}${letter}`, `K2 ${num}${letter}`, `K2${num}${letter}`);
-      if (letter) {
-        // Also try with space before letter for SIMBAD compatibility
-        variants.push(`K2-${num} ${letter}`, `K2 ${num} ${letter}`);
-      }
+    if (/^Gaia\s*DR2\s*\d+$/i.test(cleaned)) {
+      // DR2 IDs usually, but not always, carry over to DR3; let Sesame map them
     }
 
-    // WASP targets (e.g., WASP-12, WASP 12)
-    const waspMatch = cleaned.match(/^WASP[-\s]*(\d+[A-Za-z]?)$/i);
-    if (waspMatch) variants.push(`WASP-${waspMatch[1]}`, `WASP ${waspMatch[1]}`, `WASP${waspMatch[1]}`);
+    const variants = nameVariants(cleaned);
+    let hit = null;
+    let anyServiceReached = false;
 
-    // HAT-P targets (e.g., HAT-P-1, HATP1)
-    const hatpMatch = cleaned.match(/^HAT[-\s]*P[-\s]*(\d+[A-Za-z]?)$/i);
-    if (hatpMatch) variants.push(`HAT-P-${hatpMatch[1]}`, `HAT-P ${hatpMatch[1]}`, `HATP${hatpMatch[1]}`, `HAT-P${hatpMatch[1]}`);
+    // 1) Sesame, one variant at a time (a "not found" answer is fast)
+    // Prefer a hit that carries a Gaia DR3 cross-ID (e.g. "K2-133 b" is a planet entry; its host star has one)
+    for (const v of variants) {
+      const res = await sesameLookup(v);
+      anyServiceReached = anyServiceReached || res.reachable;
+      if (res.hit && !hit) hit = res.hit;
+      if (res.hit?.gaiaId) { hit = res.hit; break; }
+      if (!res.reachable) break; // all mirrors down; don't hammer them per variant
+    }
 
-    // EPIC targets (K2 input catalog)
-    const epicMatch = cleaned.match(/^EPIC\s*(\d+)$/i);
-    if (epicMatch) variants.push(`EPIC-${epicMatch[1]}`, `EPIC ${epicMatch[1]}`, `EPIC${epicMatch[1]}`);
-
-    // Kepler targets (e.g., Kepler-22, Kepler 22)
-    const keplerMatch = cleaned.match(/^Kepler[-\s]*(\d+[A-Za-z]?)$/i);
-    if (keplerMatch) variants.push(`Kepler-${keplerMatch[1]}`, `Kepler ${keplerMatch[1]}`, `Kepler${keplerMatch[1]}`);
-
-    // Collect all SIMBAD oid candidates across variants
-    const oidSet = new Set();
-    const variantHits = []; // {variant, oid}
-    for (const variant of variants) {
+    // 2) SIMBAD TAP fallback
+    if (!hit) {
       try {
-        const identQuery = `SELECT oidref, id FROM ident WHERE id = '${variant.replace(/'/g, "''")}'`;
-        const identParams = new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'json', QUERY: identQuery });
-        const identResp = await fetch(simbadUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: identParams });
-        if (!identResp.ok) continue;
-
-        const identData = await identResp.json();
-        if (!identData.data || identData.data.length === 0) continue;
-
-        for (const row of identData.data) {
-          const oid = row[0];
-          if (oid != null) {
-            oidSet.add(Number(oid));
-            variantHits.push({ variant, oid: Number(oid) });
-          }
-        }
+        hit = await simbadLookup(variants);
+        anyServiceReached = true;
       } catch (e) {
-        // continue
+        console.warn('[Resolve] SIMBAD TAP unavailable:', e.message);
       }
     }
 
-    if (oidSet.size === 0) return null;
-
-    // Pull basic info for all candidate oids
-    const oidList = Array.from(oidSet).slice(0, 200); // safety cap
-    const basicQuery = `SELECT oid, main_id, ra, dec FROM basic WHERE oid IN (${oidList.join(',')})`;
-    const basicParams = new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'json', QUERY: basicQuery });
-
-    const basicResp = await fetch(simbadUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: basicParams });
-    if (!basicResp.ok) return null;
-
-    const basicData = await basicResp.json();
-    if (!basicData.data || basicData.data.length === 0) return null;
-
-    // Helper: fetch Gaia DR3 id for a SIMBAD oid
-    async function fetchGaiaIdForOid(oid) {
-      try {
-        const q = `SELECT id FROM ident WHERE oidref = ${oid} AND id LIKE 'Gaia DR3 %'`;
-        const p = new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'json', QUERY: q });
-        const r = await fetch(simbadUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: p });
-        if (!r.ok) return null;
-        const d = await r.json();
-        if (!d.data || d.data.length === 0) return null;
-        const s = d.data[0][0];
-        const m = String(s).match(/Gaia DR3\s+(\d+)/);
-        return m ? m[1] : null;
-      } catch {
-        return null;
+    if (!hit) {
+      if (!anyServiceReached) {
+        throw new ResolveError(`The name services (CDS Sesame and SIMBAD) are not responding right now, so "${cleaned}" could not be looked up. Try again shortly, or enter the Gaia DR3 source ID directly.`);
       }
+      throw new ResolveError(`SIMBAD does not recognize "${cleaned}". Check the spelling (e.g. "TOI-811", "HD 63433", "K2-33"), or enter the Gaia DR3 source ID directly.`);
     }
 
-    // Helper: get Gaia coords for Gaia source_id
-    async function fetchGaiaCoords(gaiaId) {
-      try {
-        const q = `SELECT source_id, ra, dec, parallax FROM gaiadr3.gaia_source WHERE source_id = ${gaiaId}`;
-        const r = await queryGaia(q);
-        if (!r.data || r.data.length === 0) return null;
-        const cols = r.metadata.map(m => m.name);
-        const iRa = cols.indexOf('ra');
-        const iDec = cols.indexOf('dec');
-        const iPlx = cols.indexOf('parallax');
-        return { ra: r.data[0][iRa], dec: r.data[0][iDec], parallax: r.data[0][iPlx] };
-      } catch {
-        return null;
+    // 3) No Gaia DR3 cross-ID: cone search at the epoch-corrected position
+    if (!hit.gaiaId) {
+      const pos = toGaiaEpoch(hit.ra, hit.dec, hit.pmra, hit.pmdec);
+      const cone = await coneGaiaAround(pos.ra, pos.dec, 3);
+      if (!cone) {
+        throw new ResolveError(`"${cleaned}" resolved to ${hit.name}, but no Gaia DR3 source lies within 3" of its position.`);
       }
+      console.log(`[Resolve] ${hit.name}: no Gaia DR3 cross-ID; nearest source ${cone.gaiaId} at ${cone.sepArcsec.toFixed(2)}"`);
+      hit.gaiaId = cone.gaiaId;
     }
 
-    // Helper: cone search Gaia around SIMBAD coords (if SIMBAD lacks Gaia DR3 x-id)
-    async function coneGaiaAround(ra, dec, radiusArcsec = 5) {
-      const radiusDeg = radiusArcsec / 3600;
-      const q = `
-        SELECT source_id, ra, dec, parallax,
-               DISTANCE(POINT('ICRS', ra, dec), POINT('ICRS', ${ra}, ${dec})) AS dist
-        FROM gaiadr3.gaia_source
-        WHERE 1=CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', ${ra}, ${dec}, ${radiusDeg}))
-        ORDER BY dist ASC
-      `;
-      const r = await queryGaia(q);
-      if (!r.data || r.data.length === 0) return null;
-      const cols = r.metadata.map(m => m.name);
-      const iSrc = cols.indexOf('source_id');
-      const iRa = cols.indexOf('ra');
-      const iDec = cols.indexOf('dec');
-      return { gaiaId: String(r.data[0][iSrc]), ra: r.data[0][iRa], dec: r.data[0][iDec] };
-    }
-
-    // Score each SIMBAD candidate by Gaia↔SIMBAD separation; pick minimum
-    let best = null; // {scoreArcsec, gaiaId, resolvedName, simbadRa, simbadDec}
-    for (const row of basicData.data) {
-      const oid = Number(row[0]);
-      const mainId = row[1];
-      const raS = Number(row[2]);
-      const decS = Number(row[3]);
-
-      let gaiaId = await fetchGaiaIdForOid(oid);
-      let gaiaCoords = null;
-
-      if (gaiaId) {
-        gaiaCoords = await fetchGaiaCoords(gaiaId);
-      } else {
-        const cone = await coneGaiaAround(raS, decS, 5);
-        if (cone?.gaiaId) {
-          gaiaId = cone.gaiaId;
-          gaiaCoords = { ra: cone.ra, dec: cone.dec };
-        }
-      }
-
-      if (!gaiaId || !gaiaCoords?.ra || !gaiaCoords?.dec) continue;
-
-      const sepArcsec = angularSeparationDeg(raS, decS, gaiaCoords.ra, gaiaCoords.dec) * 3600;
-      const MAX_SEPARATION = 2.0; // arcsec - adjust as needed
-
-      if (sepArcsec > MAX_SEPARATION) {
-        console.log(`[Resolve] ${mainId}: Closest Gaia source is ${sepArcsec.toFixed(2)}" away - likely not a match`);
-        continue; // Skip this candidate
-      }
-       if (best == null || sepArcsec < best.scoreArcsec) {
-        best = { scoreArcsec: sepArcsec, gaiaId, resolvedName: mainId, ra: raS, dec: decS };
-      }
-    }
-
-    if (!best) return null;
-
-    console.log(`Resolved "${cleaned}" => SIMBAD "${best.resolvedName}" ; Gaia DR3 ${best.gaiaId} ; sep=${best.scoreArcsec.toFixed(2)}"`);
-    return { gaiaId: best.gaiaId, resolvedName: best.resolvedName, ra: best.ra, dec: best.dec };
+    console.log(`Resolved "${cleaned}" => ${hit.name} ; Gaia DR3 ${hit.gaiaId}`);
+    return { gaiaId: hit.gaiaId, resolvedName: hit.name, ra: hit.ra, dec: hit.dec };
   }
 
   // =========================
@@ -2191,11 +2278,11 @@ DATA SOURCES:
       showZoomControl: true,
       showFullscreenControl: true,
       showLayersControl: true,
-      reticleColor: '#22d3ee',
+      reticleColor: '#a33d69',
       reticleSize: 22
     });
 
-    const catalog = A.catalog({ name: 'Target', sourceSize: 18, color: '#ef4444' });
+    const catalog = A.catalog({ name: 'Target', sourceSize: 18, color: '#c0392b' });
     aladinViewer.addCatalog(catalog);
     catalog.addSources([A.marker(ra, dec, { popupTitle: 'Target' })]);
 
@@ -2208,7 +2295,7 @@ DATA SOURCES:
     const comovers = candidates.filter(c => c.sep_3d > 0.01 && c.ra != null && c.dec != null);
     if (comovers.length === 0) return;
 
-    const comovingCatalog = A.catalog({ name: 'Comoving', sourceSize: 12, color: '#22d3ee', shape: 'cross' });
+    const comovingCatalog = A.catalog({ name: 'Comoving', sourceSize: 12, color: '#a33d69', shape: 'cross' });
     aladinViewer.addCatalog(comovingCatalog);
 
     const sources = comovers.map(c => A.source(c.ra, c.dec, {
@@ -2502,7 +2589,7 @@ DATA SOURCES:
   // CMD (same as your v2.1; kept intact)
   // =========================
   const spectralTypeColors = [
-    { range: [-1, -0.26], color: 'rgba(91, 124, 255, 0.15)', label: 'O' },
+    { range: [-1, -0.26], color: 'rgba(70, 90, 176, 0.15)', label: 'O' },
     { range: [-0.265, -0.038], color: 'rgba(105, 136, 255, 0.15)', label: 'B' },
     { range: [-0.038, 0.327], color: 'rgba(147, 170, 255, 0.15)', label: 'A' },
     { range: [0.327, 0.767], color: 'rgba(221, 222, 255, 0.15)', label: 'F' },
@@ -2550,8 +2637,8 @@ function displayCMD(candidates, target) {
       {
         x: stripX, y: stripY,
         fill: 'toself',
-        fillcolor: 'rgba(147, 112, 219, 0.15)',
-        line: { color: 'rgba(147, 112, 219, 0.4)', width: 1, dash: 'dash' },
+        fillcolor: 'rgba(107, 76, 138, 0.15)',
+        line: { color: 'rgba(107, 76, 138, 0.4)', width: 1, dash: 'dash' },
         name: 'Instability Strip',
         hoverinfo: 'name',
         mode: 'lines'
@@ -2603,13 +2690,13 @@ function displayCMD(candidates, target) {
         x: [targetBpRp], y: [targetAbsMag],
         mode: 'markers',
         name: target._resolvedName || 'Target',
-        marker: { size: 16, color: '#ef4444', symbol: 'star', line: { color: '#000', width: 2 } }
+        marker: { size: 16, color: '#c0392b', symbol: 'star', line: { color: '#000', width: 2 } }
       });
     }
 
     const layout = {
-      paper_bgcolor: '#ffffff', plot_bgcolor: '#ffffff',
-      font: { color: '#1a1a2e', family: 'IBM Plex Sans', size: 12 },
+      paper_bgcolor: '#fcf8f0', plot_bgcolor: '#ffffff',
+      font: { color: '#1a1b1c', family: 'Spectral, Georgia, serif', size: 12 },
       xaxis: { title: 'BP - RP (mag)', range: [-0.5, 3.5], dtick: 0.5, gridcolor: 'rgba(100,100,100,0.3)', zeroline: false },
       yaxis: { title: 'M<sub>G</sub> (mag)', range: [16, -4], dtick: 2, gridcolor: 'rgba(100,100,100,0.3)', zeroline: false },
       shapes: shapes,
@@ -2620,7 +2707,7 @@ function displayCMD(candidates, target) {
           y: -3,
           text: band.label,
           showarrow: false,
-          font: { size: 14, color: 'rgba(0,0,0,0.5)', family: 'IBM Plex Sans', weight: 600 },
+          font: { size: 14, color: 'rgba(0,0,0,0.5)', family: 'Spectral, Georgia, serif', weight: 600 },
           xanchor: 'center',
           yanchor: 'bottom'
         })),
@@ -2946,7 +3033,7 @@ function displayCMD(candidates, target) {
         // Add note about ignored Gaia rotation data
         if (gaiaIgnored) {
           html += `
-            <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(251, 191, 36, 0.1); border-radius: 4px; font-size: 0.7rem; color: var(--text-muted);">
+            <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(154, 106, 20, 0.1); border-radius: 4px; font-size: 0.7rem; color: var(--text-muted);">
               <strong style="color: var(--warning);">Note:</strong> Gaia DR3 rotation period found but ignored due to known accuracy issues with that catalog.
             </div>
           `;
@@ -3014,7 +3101,7 @@ function displayCMD(candidates, target) {
     });
 
     // Plot each distinct rotation period
-    const markerColors = ['#ef4444', '#22d3ee', '#a78bfa', '#4ade80', '#fb923c'];
+    const markerColors = ['#c0392b', '#a33d69', '#6b4c8a', '#4f7a4a', '#b0602a'];
     const markerSymbols = ['star', 'star', 'star', 'star', 'star'];
 
     periods.forEach((p, i) => {
@@ -3033,9 +3120,9 @@ function displayCMD(candidates, target) {
     });
 
     const layout = {
-      paper_bgcolor: '#ffffff',
+      paper_bgcolor: '#fcf8f0',
       plot_bgcolor: '#ffffff',
-      font: { color: '#1a1a2e', family: 'IBM Plex Sans' },
+      font: { color: '#1a1b1c', family: 'Spectral, Georgia, serif' },
       xaxis: {
         title: 'T<sub>eff</sub> (K)',
         autorange: 'reversed',
@@ -3131,8 +3218,8 @@ function displayCMD(candidates, target) {
     traces.push({
       x: thinDiskX, y: thinDiskY,
       fill: 'toself',
-      fillcolor: 'rgba(34, 197, 94, 0.15)',
-      line: { color: 'rgba(34, 197, 94, 0.4)', width: 1.5, dash: 'dash' },
+      fillcolor: 'rgba(79, 122, 74, 0.15)',
+      line: { color: 'rgba(79, 122, 74, 0.4)', width: 1.5, dash: 'dash' },
       mode: 'lines',
       name: 'Thin disk',
       hoverinfo: 'name',
@@ -3152,7 +3239,7 @@ function displayCMD(candidates, target) {
       x: [uvw.V], y: [UW],
       mode: 'markers',
       name: target._resolvedName || 'Target',
-      marker: { size: 14, color: '#ef4444', symbol: 'star', line: { color: '#000', width: 1 } },
+      marker: { size: 14, color: '#c0392b', symbol: 'star', line: { color: '#000', width: 1 } },
       hovertemplate: `<b>${target._resolvedName || 'Target'}</b><br>U=${uvw.U.toFixed(1)}<br>V=${uvw.V.toFixed(1)}<br>W=${uvw.W.toFixed(1)}<br>v_tot=${vtot.toFixed(1)}<extra></extra>`
     });
 
@@ -3162,7 +3249,7 @@ function displayCMD(candidates, target) {
       x: [12.24], y: [sunUW],
       mode: 'markers',
       name: 'Sun',
-      marker: { size: 14, color: '#eab308', symbol: 'circle-open-dot', line: { color: '#000', width: 2 } },
+      marker: { size: 14, color: '#c08a1e', symbol: 'circle-open-dot', line: { color: '#000', width: 2 } },
       hovertemplate: '<b>Sun</b><br>U=11.1<br>V=12.24<br>W=7.25<br>v_tot=18.0<extra></extra>'
     });
 
@@ -3171,9 +3258,9 @@ function displayCMD(candidates, target) {
     const yMax = Math.max(160, UW + 20);
 
     const layout = {
-      paper_bgcolor: '#ffffff',
+      paper_bgcolor: '#fcf8f0',
       plot_bgcolor: '#ffffff',
-      font: { color: '#1a1a2e', family: 'IBM Plex Sans' },
+      font: { color: '#1a1b1c', family: 'Spectral, Georgia, serif' },
       xaxis: { title: 'V [km/s]', range: [xMin, xMax], gridcolor: 'rgba(100,100,100,0.2)', zerolinecolor: 'rgba(100,100,100,0.3)', dtick: 50 },
       yaxis: { title: '(U² + W²)^½ [km/s]', range: [0, yMax], gridcolor: 'rgba(100,100,100,0.2)', dtick: 50 },
       showlegend: true,
@@ -3414,7 +3501,7 @@ function displayCMD(candidates, target) {
     // Append Gaia-ignored note if applicable
     const gaiaIgnored = !!data?.protMeta?.gaiaRotationIgnored;
     const ignoredNote = gaiaIgnored ? `
-      <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(251, 191, 36, 0.1); border-radius: 4px; font-size: 0.7rem; color: var(--text-muted);">
+      <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(154, 106, 20, 0.1); border-radius: 4px; font-size: 0.7rem; color: var(--text-muted);">
         <strong style="color: var(--warning);">Note:</strong> Gaia DR3 rotation period found but ignored due to known accuracy issues with that catalog.
       </div>
     ` : '';
@@ -3905,7 +3992,7 @@ function displayCMD(candidates, target) {
     startWalking();
     setStatus('Starting search…');
     updateProgress([
-      { status: 'active', text: 'Resolve identifier (SIMBAD/Gaia)' },
+      { status: 'active', text: 'Resolve identifier (Sesame/SIMBAD)' },
       { status: 'pending', text: 'Fetch Gaia DR3 parameters' },
       { status: 'pending', text: 'Initialize sky view & plots' },
     ]);
@@ -3916,7 +4003,7 @@ function displayCMD(candidates, target) {
       if (!resolved?.gaiaId) throw new Error('Could not resolve identifier');
 
       updateProgress([
-        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (SIMBAD: ' + resolved.resolvedName + ')' : ''}` },
+        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
         { status: 'active', text: 'Fetch Gaia DR3 parameters' },
         { status: 'pending', text: 'Initialize sky view & plots' },
       ]);
@@ -3937,7 +4024,7 @@ function displayCMD(candidates, target) {
 
       // 3) init sky + galactic map + toomre
       updateProgress([
-        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (SIMBAD: ' + resolved.resolvedName + ')' : ''}` },
+        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
         { status: 'check', text: 'Fetched Gaia DR3 parameters' },
         { status: 'active', text: 'Initialize sky view & plots' },
       ]);
@@ -3948,7 +4035,7 @@ function displayCMD(candidates, target) {
       displayCMD([], targetData);  // Show CMD with just the target star initially
 
       updateProgress([
-              { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (SIMBAD: ' + resolved.resolvedName + ')' : ''}` },
+              { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
               { status: 'check', text: 'Fetched Gaia DR3 parameters' },
               { status: 'check', text: 'Initialized sky view & plots' },
             ]);
@@ -3970,13 +4057,24 @@ function displayCMD(candidates, target) {
 
     } catch (e) {
       console.error(e);
-      setStatus(`Error: ${e.message}`, 'error');
+      setStatus(e.message, 'error');
       updateProgress([]);
     } finally {
       stopWalking();
       btn.disabled = false;
     }
   }
+
+
+  // Shared site header and footer
+  fetch('../header.html').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+    const el = document.getElementById('header-container');
+    el.innerHTML = html;
+    el.querySelector('#nav-tools')?.classList.add('current');
+  }).catch(() => {});
+  fetch('../footer.html').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
+    document.getElementById('footer-container').innerHTML = html;
+  }).catch(() => {});
 
   // Enter key triggers search
   document.getElementById('target-id').addEventListener('keydown', (e) => {
