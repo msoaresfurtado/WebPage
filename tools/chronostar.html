@@ -1016,6 +1016,8 @@ DATA SOURCES:
       .badge { border-radius: 999px; }
       #aladin-lite-div { border-radius: 4px; border: 1px solid var(--border-color); }
 
+      .resolve-note { margin: 0 0 10px; padding: 6px 10px; border-left: 2px solid var(--warning);
+        background: rgba(154, 106, 20, 0.06); font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
       footer.tool-footer { padding-left: 0; padding-right: 0; padding-bottom: 0; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule-color);
         text-align: left; font-size: 0.88rem; color: var(--text-muted); }
       footer.tool-footer p + p { margin-top: 6px; }
@@ -1091,6 +1093,7 @@ DATA SOURCES:
                 </span>
               </div>
               <div class="panel-body">
+                <p id="resolve-note" class="resolve-note" role="status" hidden></p>
                 <p id="gaia-service-note" role="status" style="font-size: 0.85rem; line-height: 1.5;"></p>
                 <div class="target-info" id="target-info"></div>
                 <div class="external-links" id="external-links"></div>
@@ -2175,10 +2178,14 @@ DATA SOURCES:
       }
       console.log(`[Resolve] ${hit.name}: no Gaia DR3 cross-ID; nearest source ${cone.gaiaId} at ${cone.sepArcsec.toFixed(2)}"`);
       hit.gaiaId = cone.gaiaId;
+      const hasPm = Number.isFinite(hit.pmra) && Number.isFinite(hit.pmdec);
+      hit.note = hasPm
+        ? `SIMBAD lists no Gaia DR3 cross-ID for ${hit.name}, so its J2000 position was moved to the Gaia epoch (J2016.0) using its proper motion (μ<sub>α*</sub> = ${hit.pmra.toFixed(1)}, μ<sub>δ</sub> = ${hit.pmdec.toFixed(1)} mas/yr), and the nearest Gaia DR3 source, ${cone.sepArcsec.toFixed(2)}″ away, was adopted. Check that this is the right star.`
+        : `SIMBAD lists no Gaia DR3 cross-ID or proper motion for ${hit.name}, so the nearest Gaia DR3 source to its J2000 position, ${cone.sepArcsec.toFixed(2)}″ away, was adopted without an epoch correction. Check that this is the right star.`;
     }
 
     console.log(`Resolved "${cleaned}" => ${hit.name} ; Gaia DR3 ${hit.gaiaId}`);
-    return { gaiaId: hit.gaiaId, resolvedName: hit.name, ra: hit.ra, dec: hit.dec };
+    return { gaiaId: hit.gaiaId, resolvedName: hit.name, ra: hit.ra, dec: hit.dec, note: hit.note || null };
   }
 
   // =========================
@@ -4003,7 +4010,7 @@ function displayCMD(candidates, target) {
       if (!resolved?.gaiaId) throw new Error('Could not resolve identifier');
 
       updateProgress([
-        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
+        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}${resolved.note ? ', matched by position after proper-motion correction (see Target Star)' : ''}` },
         { status: 'active', text: 'Fetch Gaia DR3 parameters' },
         { status: 'pending', text: 'Initialize sky view & plots' },
       ]);
@@ -4019,12 +4026,15 @@ function displayCMD(candidates, target) {
       document.getElementById('results-section').classList.add('visible');
 
       displayGaiaProvenance();
+      const resolveNote = document.getElementById('resolve-note');
+      resolveNote.innerHTML = resolved.note || '';
+      resolveNote.hidden = !resolved.note;
       displayTargetInfo(targetData);
       displayExternalLinks(targetData, targetData._resolvedName);
 
       // 3) init sky + galactic map + toomre
       updateProgress([
-        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
+        { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}${resolved.note ? ', matched by position after proper-motion correction (see Target Star)' : ''}` },
         { status: 'check', text: 'Fetched Gaia DR3 parameters' },
         { status: 'active', text: 'Initialize sky view & plots' },
       ]);
@@ -4035,7 +4045,7 @@ function displayCMD(candidates, target) {
       displayCMD([], targetData);  // Show CMD with just the target star initially
 
       updateProgress([
-              { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}` },
+              { status: 'check', text: `Resolved: Gaia DR3 ${resolved.gaiaId}${resolved.resolvedName ? ' (' + resolved.resolvedName + ')' : ''}${resolved.note ? ', matched by position after proper-motion correction (see Target Star)' : ''}` },
               { status: 'check', text: 'Fetched Gaia DR3 parameters' },
               { status: 'check', text: 'Initialized sky view & plots' },
             ]);
