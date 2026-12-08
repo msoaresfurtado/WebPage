@@ -38,6 +38,13 @@ DATA SOURCES:
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const saved = localStorage.getItem('chronostar-theme');
+        const dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    </script>
     <title>ChronoStar — Soares-Furtado Research Group</title>
     <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png" />
     <link
@@ -1002,12 +1009,83 @@ DATA SOURCES:
       footer { border-top: 1px solid var(--rule-color); color: var(--text-secondary); font-size: 0.9rem; }
       footer a { color: var(--accent-blue); }
       @media (max-width: 640px) { .input-field { min-width: 0; } }
+
+      /* ===== Compact spacing ===== */
+      body { font-size: 15px; }
+      .container { padding: 1rem 1.5rem 1.5rem; }
+      header { margin-bottom: 0.9rem; padding: 0.4rem 0 0.8rem; position: relative; }
+      h1 { font-size: 2rem; margin-bottom: 0; }
+      .subtitle { font-size: 1rem; }
+      .search-section { padding: 0.7rem 1rem; margin-bottom: 0.8rem; }
+      .input-field label { margin-bottom: 0.3rem; }
+      .input-field input { padding: 0.5rem 0.75rem; }
+      .btn { padding: 0.5rem 1.2rem; }
+      .status-bar { margin-top: 0.6rem; padding: 4px 10px; font-size: 0.85rem; }
+      .progress-steps { gap: 0.1rem; margin-top: 0.25rem; }
+      .progress-step { font-size: 0.82rem; }
+      .panel-header { padding: 6px 12px 4px; }
+      .panel-title { font-size: 1rem; }
+      .panel-body { padding: 8px 12px; }
+      #gaia-service-note { font-size: 0.8rem !important; line-height: 1.45 !important; color: var(--text-secondary); margin-bottom: 6px; }
+      .resolve-note { font-size: 0.8rem; }
+      .info-item { padding: 0.3rem 0.55rem; }
+      .info-item .label { font-size: 0.72rem; margin-bottom: 0; }
+      .info-item .value { font-size: 0.8rem; }
+      .info-item .value.highlight { font-size: 0.85rem !important; }
+      footer { padding: 1rem; margin-top: 1.5rem; }
+
+      /* ===== Collapsible panels ===== */
+      .panel-actions { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+      .panel.is-collapsed .panel-header { border-bottom-color: transparent; }
+      .collapse-btn { border-radius: 4px; }
+      .collapse-btn:hover { background: var(--bg-tertiary); }
+
+      /* ===== Theme toggle ===== */
+      .theme-toggle { position: absolute; top: 0.4rem; right: 0; display: inline-flex; align-items: center; gap: 0.35rem;
+        font-family: var(--serif); font-size: 0.8rem; color: var(--text-secondary); background: transparent;
+        border: 1px solid var(--border-color); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+      .theme-toggle:hover { color: var(--accent-cyan); border-color: var(--rule-color); }
+      .theme-toggle svg { width: 14px; height: 14px; }
+      html[data-theme="dark"] .theme-toggle .moon, html:not([data-theme="dark"]) .theme-toggle .sun { display: none; }
+      @media (max-width: 640px) { .theme-toggle { position: static; margin-top: 0.5rem; } }
+
+      /* ===== Dark theme ===== */
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg-primary: #19181b;
+        --bg-secondary: #211f23;
+        --bg-tertiary: #2b292d;
+        --bg-input: #1c1b1e;
+        --text-primary: #ece6da;
+        --text-secondary: #bdb5a8;
+        --text-muted: #8e877c;
+        --accent-blue: #a3b2f0;
+        --accent-cyan: #d98aac;
+        --accent-purple: #bca6dc;
+        --accent-orange: #e0a06a;
+        --accent-green: #9fc592;
+        --accent-red: #ea7b6e;
+        --border-color: #3a373d;
+        --rule-color: rgba(217, 138, 172, 0.35);
+        --success: #9fc592;
+        --warning: #e3b765;
+        --error: #ef8a7d;
+      }
+      html[data-theme="dark"] .btn-primary { background: #a8456f; }
+      html[data-theme="dark"] .btn-primary:hover:not(:disabled) { background: #bb5682; }
+      html[data-theme="dark"] .status-bar.error { background: rgba(239, 138, 125, 0.08); }
+      html[data-theme="dark"] .resolve-note { background: rgba(227, 183, 101, 0.08); }
     </style>
   </head>
 
   <body>
     <div class="container">
       <header>
+        <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch between light and dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          <span class="theme-label"></span>
+        </button>
         <h1>ChronoStar</h1>
         <p class="subtitle">Stellar age analysis via youth indicators, kinematics, &amp; CMD position</p>
       </header>
@@ -1179,7 +1257,7 @@ DATA SOURCES:
             </div>
 
             <!-- Youth Indicators Panel -->
-            <div class="panel">
+            <div class="panel" id="youth-panel">
               <div class="panel-header">
                 <span class="panel-title">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1338,7 +1416,7 @@ DATA SOURCES:
             </div>
 
             <!-- CMD Panel -->
-            <div class="panel">
+            <div class="panel" id="cmd-panel">
               <div class="panel-header">
                 <span class="panel-title">
                   <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1545,15 +1623,115 @@ DATA SOURCES:
       const panel = document.getElementById(panelId);
       const body = panel.querySelector('.panel-body');
       const btn = panel.querySelector('.collapse-btn');
-
-      body.classList.toggle('collapsed');
-      btn.classList.toggle('collapsed');
-
-      // Special handling for Aladin
-      if (panelId === 'sky-view-panel' && !body.classList.contains('collapsed') && aladinViewer) {
-        setTimeout(() => aladinViewer.view.requestRedraw(), 100);
+      const collapsed = body.classList.toggle('collapsed');
+      btn.classList.toggle('collapsed', collapsed);
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.title = collapsed ? 'Expand' : 'Collapse';
+      panel.classList.toggle('is-collapsed', collapsed);
+      if (!collapsed) {
+        setTimeout(() => {
+          panel.querySelectorAll('.js-plotly-plot').forEach(gd => Plotly.Plots.resize(gd));
+          if (panelId === 'sky-view-panel' && aladinViewer) aladinViewer.view.requestRedraw();
+        }, 60);
       }
     }
+
+    // Collapse buttons for every diagram panel
+    const COLLAPSIBLE_PANELS = ['youth-panel', 'gyro-panel', 'sky-view-panel', 'galactic-panel', 'toomre-panel', 'cmd-panel', 'comoving-panel'];
+    function addCollapseButtons() {
+      for (const id of COLLAPSIBLE_PANELS) {
+        const panel = document.getElementById(id);
+        if (!panel) continue;
+        const header = panel.querySelector('.panel-header');
+        let btn = header.querySelector('.collapse-btn');
+        if (!btn) {
+          btn = document.createElement('button');
+          btn.className = 'collapse-btn';
+          btn.type = 'button';
+          btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+          btn.addEventListener('click', () => togglePanel(id));
+        } else {
+          btn.removeAttribute('onclick');
+          btn.addEventListener('click', () => togglePanel(id));
+        }
+        btn.title = 'Collapse';
+        btn.setAttribute('aria-expanded', 'true');
+        let group = header.querySelector('.panel-actions');
+        if (!group) {
+          group = document.createElement('div');
+          group.className = 'panel-actions';
+          [...header.children].filter(c => !c.classList.contains('panel-title')).forEach(c => group.appendChild(c));
+          header.appendChild(group);
+        }
+        group.appendChild(btn);
+      }
+    }
+    addCollapseButtons();
+
+    // =========================
+    // Light / dark theme
+    // =========================
+    const DARK_PLOT = { paper: '#211f23', plot: '#1c1b1e', font: '#ece6da', grid: 'rgba(236,230,218,0.14)', ink: '#ece6da', legend: 'rgba(33,31,35,0.85)' };
+    const isDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
+    const BLACKS = new Set(['#000', '#000000', 'black', '#1a1b1c']);
+
+    function themePlot(gd) {
+      if (!gd || !gd.layout || !gd.data) return;
+      const L = gd.layout;
+      if (!gd._lightTheme) {
+        gd._lightTheme = {
+          paper: L.paper_bgcolor, plot: L.plot_bgcolor, font: L.font && L.font.color,
+          xgrid: L.xaxis && L.xaxis.gridcolor, ygrid: L.yaxis && L.yaxis.gridcolor,
+          legend: L.legend && L.legend.bgcolor,
+          annotations: (L.annotations || []).map(a => a.font && a.font.color),
+          traces: gd.data.map(t => ({ line: t.line && t.line.color, marker: t.marker && typeof t.marker.color === 'string' ? t.marker.color : undefined, mline: t.marker && t.marker.line && t.marker.line.color }))
+        };
+      }
+      const o = gd._lightTheme, dark = isDark();
+      const darkPlotBg = o.plot && /^#0|^#1/.test(o.plot) ? o.plot : DARK_PLOT.plot; // keep image-backed (already dark) plots
+      const upd = {
+        paper_bgcolor: dark ? DARK_PLOT.paper : o.paper,
+        plot_bgcolor: dark ? darkPlotBg : o.plot,
+        'font.color': dark ? DARK_PLOT.font : o.font
+      };
+      if (o.xgrid !== undefined) upd['xaxis.gridcolor'] = dark ? DARK_PLOT.grid : o.xgrid;
+      if (o.ygrid !== undefined) upd['yaxis.gridcolor'] = dark ? DARK_PLOT.grid : o.ygrid;
+      if (o.legend && !/rgba\(0, ?0, ?0/.test(o.legend)) upd['legend.bgcolor'] = dark ? DARK_PLOT.legend : o.legend;
+      o.annotations.forEach((c, i) => { if (c) upd[`annotations[${i}].font.color`] = dark ? 'rgba(236,230,218,0.6)' : c; });
+      Plotly.relayout(gd, upd);
+      const swap = c => (dark && c && BLACKS.has(String(c).toLowerCase())) ? DARK_PLOT.ink : c;
+      o.traces.forEach((t, i) => {
+        const r = {};
+        if (t.line) r['line.color'] = [swap(t.line)];
+        if (t.marker) r['marker.color'] = [swap(t.marker)];
+        if (t.mline) r['marker.line.color'] = [swap(t.mline)];
+        if (Object.keys(r).length) Plotly.restyle(gd, r, [i]);
+      });
+    }
+
+    ['newPlot', 'react'].forEach(fn => {
+      const orig = Plotly[fn].bind(Plotly);
+      Plotly[fn] = (...args) => orig(...args).then(gd => {
+        gd._lightTheme = null;
+        if (isDark()) themePlot(gd);
+        return gd;
+      });
+    });
+
+    function updateThemeLabel() {
+      const label = document.querySelector('#theme-toggle .theme-label');
+      if (label) label.textContent = isDark() ? 'Light' : 'Dark';
+    }
+    function toggleTheme() {
+      const dark = !isDark();
+      if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      else document.documentElement.removeAttribute('data-theme');
+      try { localStorage.setItem('chronostar-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      updateThemeLabel();
+      document.querySelectorAll('.js-plotly-plot').forEach(themePlot);
+    }
+    updateThemeLabel();
+
     function toggleAdvanced() {
       document.getElementById('advanced-options').classList.toggle('visible');
       document.getElementById('advanced-toggle').classList.toggle('expanded');
@@ -1964,10 +2142,14 @@ DATA SOURCES:
     const target = targetData?._gaiaProvider;
     const neighbors = targetData?._neighborProvider;
     const label = provider => provider === 'gavo' ? 'GAVO Gaia DR3 lite' : 'VizieR Gaia DR3';
-    element.textContent = target ? `Target data: ${label(target)}.` : '';
-    if (neighbors) element.textContent += ` Comoving search: ${label(neighbors)}.`;
+    element.innerHTML = target ? `Target data: ${label(target)}.` : '';
+    if (neighbors) element.innerHTML += ` Comoving search: ${label(neighbors)}.`;
     if (target === 'gavo' || neighbors === 'gavo') {
-      element.textContent += ' Backup archive in use. Temperature and surface gravity are unavailable for backup results; RUWE is independently calculated and may differ slightly. VizieR youth catalogs may still be unavailable.';
+      element.innerHTML += ' VizieR is not responding, so the backup archive (GAVO\'s reduced Gaia DR3 table) is in use. It has no T<sub>eff</sub> or log g, so those are left blank. ' +
+        'Its RUWE values were computed by GAVO from the DR3 astrometric fit statistics without the interpolation on the normalisation grids of ' +
+        '<a href="https://ui.adsabs.harvard.edu/abs/2021A%26A...649A...2L" target="_blank">Lindegren et al. (2021)</a> that the official values use, ' +
+        'so they can differ slightly from the catalogue RUWE. GAVO notes this should not matter for science use, but take care with stars close to the usual RUWE&nbsp;=&nbsp;1.4 cut ' +
+        '(<a href="https://dc.zah.uni-heidelberg.de/tableinfo/gaia.dr3lite#note-ruwe" target="_blank">GAVO note</a>). VizieR youth catalogs may also be unavailable.';
     }
   }
 
