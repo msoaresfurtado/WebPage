@@ -941,38 +941,19 @@ DATA SOURCES:
         margin-bottom: 0.25rem;
       }
 
-      /* ===== Site theme (msoaresfurtado.com) ===== */
-      body { font-family: var(--serif); font-weight: 400; font-size: 15px; background: var(--bg-primary); }
+      /* ===== Site palette and type (msoaresfurtado.com); original layout kept ===== */
+      body { font-family: var(--serif); font-weight: 400; background: var(--bg-primary); }
       body::before { display: none; }
-      .container {
-        max-width: 1180px; padding: 25px 32px 40px; background: var(--bg-secondary);
-        border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); min-height: 100vh;
-      }
       a { color: var(--accent-blue); }
       a:hover { color: var(--accent-cyan); }
-
-      /* shared site nav (header.html) */
-      .header { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 0;
-        border-top: 1px solid var(--rule-color); border-bottom: 1px solid var(--rule-color); font-size: 14px; letter-spacing: 0.5px; }
-      .header a { color: var(--accent-blue); padding: 4px 10px; border-radius: 3px; text-decoration: none; transition: all 0.2s ease; }
-      .header a:hover { background: #f8f4ec; color: var(--accent-cyan); }
-      .header a.current { font-weight: 700; color: var(--accent-cyan); background: #f8f4ec; }
-      .nav-sep { color: var(--border-color); }
-
-      header.tool-header { display: flex; align-items: center; gap: 22px; text-align: left;
-        margin: 26px 0 18px; padding: 0 0 18px; border-bottom: 1px solid var(--rule-color); }
-      .tool-mark { flex-shrink: 0; width: 92px; height: 92px; border-radius: 50%; border: 1px solid var(--accent-cyan);
-        background: url('https://msoaresfurtado.com/chronostar-tool-watercolor.png') center / contain no-repeat; }
-      h1 { font-family: var(--serif); font-size: 1.9rem; font-weight: 700; letter-spacing: 0; color: var(--accent-cyan);
-        background: none; -webkit-text-fill-color: currentColor; margin: 0 0 4px; }
-      .subtitle { font-size: 1rem; font-weight: 300; color: var(--text-secondary); max-width: 60ch; }
-
-      .search-section { background: transparent; border: none; border-radius: 0; padding: 0; margin-bottom: 22px; }
-      .input-field label { font-family: var(--serif); text-transform: none; letter-spacing: 0; font-size: 0.95rem;
-        font-weight: 600; color: var(--accent-cyan); margin-bottom: 6px; }
-      .input-field input, .input-field select { background: var(--bg-input); border-radius: 4px; font-size: 1.05rem; font-family: var(--serif); }
+      h1 { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; letter-spacing: 0; color: var(--accent-cyan);
+        background: none; -webkit-text-fill-color: currentColor; }
+      header { border-bottom: 1px solid var(--rule-color); }
+      .subtitle { font-size: 1.1rem; font-weight: 300; color: var(--text-secondary); }
+      .search-section { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem 1.25rem; }
+      .input-field label { font-family: var(--serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--text-secondary); }
+      .input-field input, .input-field select { background: var(--bg-input); border-radius: 4px; font-size: 1rem; }
       .input-field input:focus, .input-field select:focus { border-color: var(--accent-cyan); box-shadow: 0 0 0 2px rgba(163, 61, 105, 0.12); }
-
       .btn { font-family: var(--serif); border-radius: 4px; font-weight: 600; }
       .btn-primary { background: var(--accent-cyan); color: #fff; }
       .btn-primary:hover:not(:disabled) { background: #8a2f57; transform: none; box-shadow: none; }
@@ -1018,28 +999,17 @@ DATA SOURCES:
 
       .resolve-note { margin: 0 0 10px; padding: 6px 10px; border-left: 2px solid var(--warning);
         background: rgba(154, 106, 20, 0.06); font-size: 0.88rem; line-height: 1.5; color: var(--text-secondary); }
-      footer.tool-footer { padding-left: 0; padding-right: 0; padding-bottom: 0; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule-color);
-        text-align: left; font-size: 0.88rem; color: var(--text-muted); }
-      footer.tool-footer p + p { margin-top: 6px; }
-      footer.tool-footer a { color: var(--accent-blue); text-decoration: underline; }
-      @media (max-width: 640px) {
-        .container { padding: 18px 16px 30px; }
-        .input-field { min-width: 0; }
-        header.tool-header { gap: 14px; }
-        .tool-mark { width: 64px; height: 64px; }
-      }
+      footer { border-top: 1px solid var(--rule-color); color: var(--text-secondary); font-size: 0.9rem; }
+      footer a { color: var(--accent-blue); }
+      @media (max-width: 640px) { .input-field { min-width: 0; } }
     </style>
   </head>
 
   <body>
     <div class="container">
-      <div id="header-container"></div>
-      <header class="tool-header">
-        <div class="tool-mark" aria-hidden="true"></div>
-        <div>
-          <h1>ChronoStar</h1>
-          <p class="subtitle">How old is this star? Lithium, rotation, activity, kinematics and its place on the CMD, gathered from Gaia DR3, SIMBAD and VizieR for a single target.</p>
-        </div>
+      <header>
+        <h1>ChronoStar</h1>
+        <p class="subtitle">Stellar age analysis via youth indicators, kinematics, &amp; CMD position</p>
       </header>
 
       <!-- Search Section -->
@@ -1048,11 +1018,11 @@ DATA SOURCES:
 
         <div class="input-group">
           <div class="input-field">
-            <label for="target-id">Target name or Gaia DR3 source ID</label>
+            <label for="target-id">Target (Gaia DR3 ID or SIMBAD Name)</label>
             <input
               type="text"
               id="target-id"
-              placeholder="e.g. K2-33, TOI-811, HD 63433, or a Gaia DR3 source ID"
+              placeholder="e.g., 2007420940415412352, TOI 811, HD 63433, TOI-5882"
             />
           </div>
           <button class="btn btn-primary" id="search-btn" onclick="runSearch()">
@@ -1459,20 +1429,29 @@ DATA SOURCES:
       </section>
       <!-- END results-section -->
 
-      <footer class="tool-footer">
+      <footer>
         <p>
-          Comoving search follows <a href="https://github.com/adamkraus/Comove" target="_blank">FriendFinder</a>;
-          if you use it, please cite <a href="https://ui.adsabs.harvard.edu/abs/2021AJ....161..171T" target="_blank">Tofflemire et al. (2021)</a>.
+          Made for the <a href="https://msoaresfurtado.com" target="_blank">Soares-Furtado Research Group</a>,
+          UW-Madison
         </p>
-        <p>
-          Data from <a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=I/355/gaiadr3" target="_blank">Gaia DR3</a>,
-          <a href="https://simbad.cds.unistra.fr/" target="_blank">SIMBAD</a> and <a href="https://vizier.cds.unistra.fr/" target="_blank">VizieR</a>;
-          isochrones from <a href="http://stev.oapd.inaf.it/cmd" target="_blank">PARSEC</a>. Plots by
-          <a href="https://plotly.com/javascript/" target="_blank">Plotly</a>, sky view by
-          <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank">Aladin Lite</a>. Every query runs in your browser.
+        <p style="margin-top: 0.5rem">
+          Comoving search inspired by <a href="https://github.com/adamkraus/Comove" target="_blank">FriendFinder</a>
+          | Please cite:
+          <a href="https://ui.adsabs.harvard.edu/abs/2021AJ....161..171T" target="_blank">Tofflemire et al. (2021)</a>
+        </p>
+        <p style="margin-top: 0.5rem; color: var(--text-muted)">
+          Data from
+          <a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=I/355/gaiadr3" target="_blank">Gaia DR3</a>,
+          <a href="https://simbad.cds.unistra.fr/" target="_blank">SIMBAD</a>,
+          <a href="https://vizier.cds.unistra.fr/" target="_blank">VizieR</a>
+          | Isochrones from <a href="http://stev.oapd.inaf.it/cmd" target="_blank">PARSEC</a>
+        </p>
+        <p style="margin-top: 0.5rem; color: var(--text-muted)">
+          Built with <a href="https://plotly.com/javascript/" target="_blank">Plotly.js</a> and
+          <a href="https://aladin.cds.unistra.fr/AladinLite/" target="_blank">Aladin Lite</a> | All queries run
+          client-side in JavaScript
         </p>
       </footer>
-      <div id="footer-container"></div>
     </div>
 
   <script src="chronostar-gaia.js"></script>
@@ -4075,16 +4054,6 @@ function displayCMD(candidates, target) {
     }
   }
 
-
-  // Shared site header and footer
-  fetch('../header.html').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
-    const el = document.getElementById('header-container');
-    el.innerHTML = html;
-    el.querySelector('#nav-tools')?.classList.add('current');
-  }).catch(() => {});
-  fetch('../footer.html').then(r => r.ok ? r.text() : Promise.reject()).then(html => {
-    document.getElementById('footer-container').innerHTML = html;
-  }).catch(() => {});
 
   // Enter key triggers search
   document.getElementById('target-id').addEventListener('keydown', (e) => {
