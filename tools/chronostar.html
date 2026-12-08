@@ -3853,43 +3853,20 @@ function displayCMD(candidates, target) {
   }
 
   // Helper function to try multiple CORS proxies with better timeout handling
-  async function fetchWithCORSProxy(url, timeoutMs = 20000) {
-    const proxies = [
-      '', // Try direct first
-      'https://corsproxy.io/?',
-      'https://api.codetabs.com/v1/proxy?quest=',
-      'https://api.allorigins.win/raw?url='
-    ];
-
-    for (let i = 0; i < proxies.length; i++) {
-      const proxy = proxies[i];
-      try {
-        console.log(`Attempt ${i + 1}/${proxies.length}: ${proxy || 'direct'}...`);
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
-
-        const fetchUrl = proxy ? proxy + encodeURIComponent(url) : url;
-        const response = await fetch(fetchUrl, {
-          signal: controller.signal,
-          mode: 'cors'
-        });
-
-        clearTimeout(timeoutId);
-
-        if (response.ok) {
-          const data = await response.json();
-          console.log(`✓ Success with ${proxy || 'direct'}`);
-          return data;
-        }
-        console.log(`✗ Failed with ${proxy || 'direct'}: ${response.status}`);
-      } catch (e) {
-        console.log(`✗ Failed with ${proxy || 'direct'}: ${e.message}`);
-        // Continue to next proxy
-        if (i === proxies.length - 1) {
-          throw new Error('All fetch attempts failed. Try using HTTPS or hosting on a web server.');
-        }
-      }
+  // Try the direct request and the public CORS proxies at the same time; first good JSON answer wins
+  async function fetchWithCORSProxy(url, timeoutMs = 12000, init = {}) {
+    const proxies = ['', 'https://corsproxy.io/?', 'https://api.codetabs.com/v1/proxy?quest=', 'https://api.allorigins.win/raw?url='];
+    const attempts = proxies.map(async proxy => {
+      const fetchUrl = proxy ? proxy + encodeURIComponent(url) : url;
+      const response = await fetch(fetchUrl, { ...init, mode: 'cors', credentials: 'omit', signal: AbortSignal.timeout(timeoutMs) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    });
+    try {
+      return await Promise.any(attempts);
+    } catch (e) {
+      console.warn('All direct/proxy attempts failed for', url);
+      return null;
     }
   }
 
@@ -4172,6 +4149,7 @@ function displayCMD(candidates, target) {
 
       // Get TESS sectors from MAST
       let sectors = [];
+      let mastReached = false;
       try {
         const mastRequest = {
           service: "Mast.Caom.Cone",
@@ -4181,46 +4159,27 @@ function displayCMD(candidates, target) {
         };
 
         const mastUrl = 'https://mast.stsci.edu/api/v0/invoke';
-
-        // Try MAST with proxy fallback
-        const proxies = ['', 'https://corsproxy.io/?', 'https://api.codetabs.com/v1/proxy?quest='];
-
-        for (const proxy of proxies) {
-          try {
-            const fetchUrl = proxy ? proxy + encodeURIComponent(mastUrl) : mastUrl;
-            const obsResp = await fetch(fetchUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-              body: 'request=' + encodeURIComponent(JSON.stringify(mastRequest)),
-              signal: AbortSignal.timeout(15000)
-            });
-
-            if (obsResp.ok) {
-              const obsData = await obsResp.json();
-              if (obsData.data && obsData.data.length > 0) {
-                const tessObs = obsData.data.filter(obs =>
-                  obs.obs_collection === 'TESS' || (obs.project && obs.project.includes('TESS'))
-                );
-
-                const sectorSet = new Set();
-                for (const obs of tessObs) {
-                  const obsId = obs.obs_id || '';
-                  const seqNum = obs.sequence_number;
-
-                  const sectorMatch = obsId.match(/tess.*?-s(\d{4})/i) ||
-                    obsId.match(/tess.*?sector(\d+)/i) ||
-                    obsId.match(/-s(\d+)-/i);
-                  if (sectorMatch) sectorSet.add(parseInt(sectorMatch[1]));
-                  if (seqNum && seqNum > 0 && seqNum < 1000) sectorSet.add(seqNum);
-                }
-                sectors = Array.from(sectorSet).filter(s => s > 0 && s < 1000).sort((a, b) => a - b);
-                break; // Success, exit proxy loop
-              }
-            }
-          } catch (e) {
-            console.warn(`MAST with ${proxy || 'direct'} failed:`, e.message);
-            continue;
+        const obsData = await fetchWithCORSProxy(mastUrl, 12000, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'request=' + encodeURIComponent(JSON.stringify(mastRequest))
+        });
+        if (obsData) mastReached = true;
+        if (obsData && obsData.data && obsData.data.length > 0) {
+          const tessObs = obsData.data.filter(obs =>
+            obs.obs_collection === 'TESS' || (obs.project && obs.project.includes('TESS'))
+          );
+          const sectorSet = new Set();
+          for (const obs of tessObs) {
+            const obsId = obs.obs_id || '';
+            const seqNum = obs.sequence_number;
+            const sectorMatch = obsId.match(/tess.*?-s(\d{4})/i) ||
+              obsId.match(/tess.*?sector(\d+)/i) ||
+              obsId.match(/-s(\d+)-/i);
+            if (sectorMatch) sectorSet.add(parseInt(sectorMatch[1]));
+            if (seqNum && seqNum > 0 && seqNum < 1000) sectorSet.add(seqNum);
           }
+          sectors = Array.from(sectorSet).filter(s => s > 0 && s < 1000).sort((a, b) => a - b);
         }
       } catch (e) {
         console.warn('MAST observations query failed:', e);
@@ -4230,7 +4189,8 @@ function displayCMD(candidates, target) {
       if (sectors.length === 0) {
         try {
           const tessecutUrl = `https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=${ra}&dec=${dec}`;
-          const result = await fetchWithCORSProxy(tessecutUrl, 20000);
+          const result = await fetchWithCORSProxy(tessecutUrl, 12000);
+          if (result) mastReached = true;
 
           if (result && result.results && result.results.length > 0) {
             sectors = result.results.map(r => r.sector).filter(s => s > 0).sort((a, b) => a - b);
@@ -4266,6 +4226,7 @@ function displayCMD(candidates, target) {
       } else {
         html += `<div style="margin-top:0.5rem; font-size:0.85rem;">
           <span style="color:var(--text-muted);">Sectors:</span>
+          ${mastReached ? 'none found in MAST' : '<span style="color:var(--warning);">MAST did not answer, so the sector list is unavailable.</span>'}
           <a href="https://heasarc.gsfc.nasa.gov/wsgi-scripts/TESS/TESS-point_Web_Tool/TESS-point_Web_Tool/wtv_v2.0.py/?ra=${ra}&dec=${dec}" target="_blank"
              style="color:var(--accent-cyan); margin-left:0.5rem;">Check TESS-point →</a>
         </div>`;
