@@ -12,13 +12,20 @@
     <script src="theme.js?v=1"></script>
     <!-- Team-page-specific layout (theme/colors come from styles.css) -->
     <style>
-        .team-image {
+        .team-photos {
             float: right;
             width: 240px;
+            margin: -44px 0 12px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .team-image {
+            display: block;
+            width: 100%;
             aspect-ratio: 1 / 1;
             object-fit: cover;
             object-position: center bottom;
-            margin: -44px 0 12px 25px;
             border-radius: 12px;
             border: 1px solid var(--border-light);
             box-shadow: 0 4px 15px rgba(0,0,0,0.12);
@@ -50,14 +57,10 @@
         .former-stage { font-family: var(--serif); font-size: 1em; font-weight: 600; color: var(--text-muted); margin: 10px 0 4px 0; }
         .footnote { font-size: 0.9em; color: var(--text-muted); margin: 20px 0; }
         @media only screen and (max-width: 768px) {
-            .team-image {
+            .team-photos {
                 float: none;
-                display: block;
                 width: 100%;
                 max-width: 350px;
-                aspect-ratio: 1 / 1;
-                object-fit: cover;
-                object-position: center bottom;
                 margin: 0 auto 20px auto;
             }
         }
@@ -71,7 +74,12 @@
         <h1 class="page-title">Research Collaboration Members</h1>
 
         <div class="clearfix">
-            <img src="https://msoaresfurtado.github.io/WebPage/photos/team.jpg" alt="The Soares-Furtado research team" class="team-image">
+            <div class="team-photos">
+                <img src="https://msoaresfurtado.github.io/WebPage/photos/team.jpg" alt="The Soares-Furtado research team" class="team-image">
+                <img src="photos/team-event-2026.jpg" alt="Two research group members dressed up at a campus event" class="team-image" style="object-position: center 35%;" loading="lazy">
+                <img src="photos/team-wsgc-talk-2026.jpg" alt="Maggie Ju presenting her research at the Wisconsin Space Grant Consortium conference at Carthage College" class="team-image" style="object-position: 68% center;" loading="lazy">
+                <img src="photos/team-poster-session-2026.jpg" alt="Four research group members at a conference poster session" class="team-image" style="object-position: center 20%;" loading="lazy">
+            </div>
             <h3>Postdoctoral Scholars</h3>
             <ul>
                 <li><a href="https://www.astro.wisc.edu/staff/aloisi-bob/" target="_blank" rel="noopener noreferrer">Bob Aloisi</a> (UW-Madison) — <em>formerly co-advised as a graduate student</em></li>
