@@ -1582,6 +1582,9 @@ DATA SOURCES:
     ];
 
     // Reference exoplanets for Teq plot (from literature)
+    let showReferencePlanets = true;
+    const hiddenReferencePlanets = new Set();
+    function restoreReferencePlanets() { hiddenReferencePlanets.clear(); showReferencePlanets = true; const cb = document.getElementById('teq-show-ref'); if (cb) cb.checked = true; updateTeqPlot(); }
     const referenceExoplanets = [
       { name: 'K2-18 b', radius: 2.61, teq: 284, teff: 3457},
       { name: 'GJ 1214 b', radius: 2.74, teq: 553, teff: 3250},
@@ -2000,6 +2003,12 @@ DATA SOURCES:
                   color:var(--text-secondary); padding:0.25rem 0.5rem; border-radius:4px; cursor:pointer; font-size:0.7rem; margin-left:0.5rem;">
             PNG
           </button>
+          <label style="margin-left:0.75rem; font-size:0.75rem; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="teq-show-ref" ${showReferencePlanets ? 'checked' : ''} onchange="showReferencePlanets = this.checked; updateTeqPlot();" style="vertical-align:middle;">
+            Known exoplanets
+          </label>
+          <span id="teq-ref-restore"></span>
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-top:0.25rem;">Click a grey known-exoplanet dot to hide it.</div>
         </div>
         <div id="teq-plot-area"></div>
       `;
@@ -2071,20 +2080,22 @@ DATA SOURCES:
       };
 
       // Reference planets trace (always A=0.3 from literature)
+      const shownRef = referenceExoplanets.filter(p => !hiddenReferencePlanets.has(p.name));
       traces.push({
-        x: referenceExoplanets.map(p => p.radius),
-        y: referenceExoplanets.map(p => p.teq),
+        x: shownRef.map(p => p.radius),
+        y: shownRef.map(p => p.teq),
         mode: 'markers',
         type: 'scatter',
         name: 'Known Exoplanets',
-        text: referenceExoplanets.map(p => p.name),
+        visible: showReferencePlanets ? true : 'legendonly',
+        text: shownRef.map(p => p.name),
         marker: {
           size: 12,
-          color: referenceExoplanets.map(p => teffToColor(p.teff)),
+          color: shownRef.map(p => teffToColor(p.teff)),
           line: { color: 'rgba(0,0,0,0.3)', width: 1 },
           opacity: 0.8
         },
-        hovertemplate: '<b>%{text}</b><br>R = %{x:.2f} R⊕<br>Teq = %{y:.0f} K<extra></extra>'
+        hovertemplate: '<b>%{text}</b><br>R = %{x:.2f} R⊕<br>Teq = %{y:.0f} K<br><i>click to hide</i><extra></extra>'
       });
 
       // Target system planets - each as separate trace for legend
@@ -2151,7 +2162,32 @@ DATA SOURCES:
         hovermode: 'closest'
       };
 
-      Plotly.react(plotArea, traces, layout, { responsive: true, displayModeBar: false });
+      Plotly.react(plotArea, traces, layout, { responsive: true, displayModeBar: false }).then(() => {
+        if (!plotArea._refHandlers) {
+          plotArea._refHandlers = true;
+          plotArea.on('plotly_click', ev => {
+            const pt = ev.points && ev.points[0];
+            if (pt && pt.data && pt.data.name === 'Known Exoplanets') {
+              hiddenReferencePlanets.add(pt.text);
+              updateTeqPlot();
+            }
+          });
+          plotArea.on('plotly_legendclick', ev => {
+            if (ev.data[ev.curveNumber].name !== 'Known Exoplanets') return true;
+            showReferencePlanets = !showReferencePlanets;
+            const cb = document.getElementById('teq-show-ref');
+            if (cb) cb.checked = showReferencePlanets;
+            updateTeqPlot();
+            return false;
+          });
+        }
+      });
+      const restore = document.getElementById('teq-ref-restore');
+      if (restore) {
+        restore.innerHTML = hiddenReferencePlanets.size
+          ? `<button onclick="restoreReferencePlanets()" style="background:var(--bg-tertiary); border:1px solid var(--border-color); color:var(--text-secondary); padding:0.2rem 0.5rem; border-radius:4px; cursor:pointer; font-size:0.7rem; margin-left:0.5rem;">Show ${hiddenReferencePlanets.size} hidden</button>`
+          : '';
+      }
     }
   // =========================
   // Galactic conversion (unchanged)
