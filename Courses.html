@@ -4,36 +4,46 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courses &mdash; Professor Melinda Soares-Furtado</title>
+    <title>Courses | Professor Melinda Soares-Furtado</title>
     <link rel="stylesheet" href="styles.css?v=20261208-gap">
     <script src="theme.js?v=1"></script>
     <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png">
+    <style>
+        .course-group { font-family: var(--serif); font-size: 1.05em; font-weight: 600; color: var(--text-muted); margin: 16px 0 0 0; }
+        .course-list { border-top: 1px solid var(--border-light); }
+        .course-row { padding: 9px 0 10px; border-bottom: 1px solid var(--border-light); }
+        .course-row h3 { font-family: var(--serif); font-size: 1.1em; font-weight: 700; color: var(--accent-color); margin: 0 0 3px 0; }
+        .course-row .course-meta { display: inline; margin: 0 0 0 8px; font-size: 0.72em; font-weight: 400; font-style: italic; color: var(--text-muted); }
+        .course-row p { margin: 0; font-size: 0.94em; }
+        .course-row .course-link { white-space: nowrap; }
+    </style>
 </head>
 <body>
     <div class="container">
         <!-- Header loaded from external file -->
         <div id="header-container"></div>
         <h1 class="page-title">Courses</h1>
-        <p class="intro-text">Since starting my tenure-track position in Fall 2024, I have taught two distinct courses at UW&ndash;Madison. In Spring 2027, I will co-teach <em>Physics 109 — Physics in the Arts</em> with Prof. Pupa Gilbert.</p>
+        <p class="intro-text">Courses I have taught at UW&ndash;Madison since joining the faculty in Fall 2024, and what is coming next.</p>
 
-        <article class="course-card">
-            <h3>Astronomy 310 &mdash; Stellar Astrophysics</h3>
-            <p class="course-meta">Intermediate &middot; Physical Science</p>
-            <p>An intermediate course on the properties, structure, and evolution of stars. Topics include stellar atmospheres and radiative transfer, the equations of stellar structure, nuclear energy generation, and evolution from the main sequence to white dwarfs, neutron stars, and black holes.</p>
-            <p><a class="course-link" href="ast310.html"><strong>Course website</strong></a></p>
-        </article>
-        <article class="course-card">
-            <h3>Astronomy 104 &mdash; Our Exploration of the Solar System</h3>
-            <p class="course-meta">Introductory &middot; Physical Science</p>
-            <p>An introductory survey of the Solar System for non-science majors. Topics include the Sun, planets and moons, small bodies, planetary formation, and the search for habitable environments and life beyond Earth. We explore the physical principles behind planetary worlds and what observations and spacecraft missions reveal about them.</p>
-        </article>
-        <article class="course-card">
-            <h3>Physics 109 &mdash; Physics in the Arts</h3>
-            <p class="course-meta">Introductory &middot; Physical Science &middot; Spring 2027</p>
-            <p>An introductory exploration of the physics behind music and visual art. Topics include sound and perception, harmony, musical scales and instruments, light and lenses, photography, and color perception and mixing.</p>
-            <p>Co-taught with Prof. Pupa Gilbert in Spring 2027.</p>
-            <p>Course website forthcoming.</p>
-        </article>
+        <h2 class="course-group">Courses taught</h2>
+        <div class="course-list">
+            <article class="course-row">
+                <h3>Astronomy 310: Stellar Astrophysics <span class="course-meta">Intermediate &middot; Physical Science</span></h3>
+                <p>An intermediate course on the properties, structure, and evolution of stars. Topics include stellar atmospheres and radiative transfer, the equations of stellar structure, nuclear energy generation, and evolution from the main sequence to white dwarfs, neutron stars, and black holes. <a class="course-link" href="ast310.html">Course website</a></p>
+            </article>
+            <article class="course-row">
+                <h3>Astronomy 104: Our Exploration of the Solar System <span class="course-meta">Introductory &middot; Physical Science</span></h3>
+                <p>An introductory survey of the Solar System for non-science majors. Topics include the Sun, planets and moons, small bodies, planetary formation, and the search for habitable environments and life beyond Earth. We explore the physical principles behind planetary worlds and what observations and spacecraft missions reveal about them.</p>
+            </article>
+        </div>
+
+        <h2 class="course-group">Upcoming (Spring 2027)</h2>
+        <div class="course-list">
+            <article class="course-row">
+                <h3>Physics 109: Physics in the Arts <span class="course-meta">Introductory &middot; Physical Science</span></h3>
+                <p>An introductory exploration of the physics behind music and visual art. Topics include sound and perception, harmony, musical scales and instruments, light and lenses, photography, and color perception and mixing. Co-taught with Prof. Pupa Gilbert. Course website forthcoming.</p>
+            </article>
+        </div>
         <!-- Footer loaded from external file -->
         <div id="footer-container"></div>
     </div>
