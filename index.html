@@ -8,7 +8,8 @@
     <meta name="description" content="Melinda Soares-Furtado is an astrophysicist at the University of Wisconsin–Madison studying stellar ages, the discovery and characterization of young exoplanets, and planetary engulfment.">
     <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png">
     <!-- Shared site theme -->
-    <link rel="stylesheet" href="styles.css?v=20261111-1955">
+    <link rel="stylesheet" href="styles.css?v=20261208-theme">
+    <script src="theme.js?v=1"></script>
     <style>
         .highlight-disclosure { border-bottom: 1px solid var(--border-light); padding: 6px 0 6px 4px; }
         .highlight-disclosure summary { cursor: pointer; color: var(--text-color); font-weight: 600; font-size: 1em; line-height: 1.45; }
@@ -245,7 +246,7 @@
             </footer>`;
 
         // Load the shared site header (cache-busted; falls back if it fails).
-        fetch('header.html?v=16')
+        fetch('header.html?v=20261208-theme')
             .then(function (response) {
                 if (!response.ok) throw new Error('header ' + response.status);
                 return response.text();

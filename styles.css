@@ -443,3 +443,44 @@ hr { border: 0; border-top: 1px solid var(--rule-color); }
 }
 
 
+
+/* ===== Light/dark theme toggle (theme.js) ===== */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--link-color);
+    background: transparent;
+    border: 0.5px solid rgba(163, 61, 105, 0.35);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.theme-toggle:hover { background-color: var(--bg-subtle); color: var(--highlight-color); border-color: rgba(163, 61, 105, 0.7); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.theme-toggle svg { width: 14px; height: 14px; }
+.theme-toggle .when-dark { display: none; }
+html[data-theme="dark"] .theme-toggle .when-light { display: none; }
+html[data-theme="dark"] .theme-toggle .when-dark { display: inline-flex; align-items: center; gap: 5px; }
+.theme-toggle .when-light { display: inline-flex; align-items: center; gap: 5px; }
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --accent-color: #d98bb0;
+    --highlight-color: #e8a6c5;
+    --link-color: #9fb1ff;
+    --text-color: #e8e2d9;
+    --text-muted: #b3aca2;
+    --bg-color: #161418;
+    --page-bg: #1e1b20;
+    --bg-subtle: #28242a;
+    --rule-color: rgba(217, 139, 176, 0.35);
+    --border-light: #3b353e;
+}
+html[data-theme="dark"] .join-section { background: var(--bg-subtle); }
+html[data-theme="dark"] .supporters-logos img { background: #f4efe6; border-radius: 6px; padding: 4px; }
+html[data-theme="dark"] .access-notice { background: var(--bg-subtle); }
+html[data-theme="dark"] .tool-link, html[data-theme="dark"] .tool-link:visited { color: #1e1b20; }

@@ -8,7 +8,8 @@
     <meta name="description" content="About Melinda Soares-Furtado — astrophysicist and faculty member in the Departments of Physics and Astronomy at the University of Wisconsin–Madison.">
     <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png">
     <!-- Shared site theme -->
-    <link rel="stylesheet" href="styles.css?v=20261111-1955">
+    <link rel="stylesheet" href="styles.css?v=20261208-theme">
+    <script src="theme.js?v=1"></script>
     <!-- About-page-specific layout (theme/colors come from styles.css) -->
     <style>
         .content { font-size: 1em; line-height: 1.75; }
@@ -79,7 +80,7 @@
 
     <script>
         // Load the shared site header
-        fetch('header.html?v=20261111-2101')
+        fetch('header.html?v=20261208-theme')
             .then(response => response.text())
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;

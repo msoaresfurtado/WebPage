@@ -8,7 +8,8 @@
     <meta name="description" content="Research tools for the Soares-Furtado group: ChronoStar (stellar ages) and SALT-query.">
     <link rel="icon" type="image/png" href="https://msoaresfurtado.com/hydrangea-favicon.png">
     <!-- Shared site theme -->
-    <link rel="stylesheet" href="styles.css?v=20261111-1955">
+    <link rel="stylesheet" href="styles.css?v=20261208-theme">
+    <script src="theme.js?v=1"></script>
     <!-- Tools-page-specific layout (theme/colors come from styles.css) -->
     <style>
         .tools-grid { display: grid; gap: 14px; }
@@ -131,7 +132,7 @@
 
     <script>
         // Load the shared site header
-        fetch('header.html?v=20261111-2101')
+        fetch('header.html?v=20261208-theme')
             .then(response => response.text())
             .then(data => {
                 document.getElementById('header-container').innerHTML = data;
