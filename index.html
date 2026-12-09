@@ -11,9 +11,10 @@
     <link rel="stylesheet" href="styles.css?v=20261111-1955">
     <style>
         .highlight-disclosure { border-bottom: 1px solid var(--border-light); padding: 6px 0 6px 4px; }
-        .highlight-disclosure summary { cursor: pointer; color: var(--accent-color); font-weight: 700; font-size: 1em; line-height: 1.45; }
+        .highlight-disclosure summary { cursor: pointer; color: var(--text-color); font-weight: 600; font-size: 1em; line-height: 1.45; }
+        .highlight-disclosure summary::marker { color: var(--accent-color); }
         .highlight-disclosure summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 5px; }
-        .highlight-disclosure .learn-more { display: inline-block; margin-left: 10px; font-size: .8em; font-weight: normal; text-decoration: underline; }
+        .highlight-disclosure .learn-more { display: inline-block; margin-left: 10px; font-size: .8em; font-weight: normal; color: var(--link-color); text-decoration: underline; }
         .highlight-disclosure[open] .learn-more { display: none; }
         .highlight-disclosure p { margin: 6px 0 4px; }
     /* Refined name treatment and compact mobile introduction. */
