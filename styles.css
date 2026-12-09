@@ -111,7 +111,8 @@ a:visited {
     font-family: var(--serif);
     font-size: 1.6em;
     font-weight: 700;
-    margin: 0 0 8px 0;
+    margin: 0 0 2px 0;
+    line-height: 1.2;
     color: var(--accent-color);
     transform: scaleY(1.1);
     transform-origin: left bottom;
