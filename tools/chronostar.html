@@ -1089,12 +1089,15 @@ DATA SOURCES:
       @media (max-width: 640px) { .header-tools { position: static; margin-top: 0.5rem; justify-content: center; } }
       .youth-prompt { margin: 2px 0; font-size: 0.88rem; color: var(--text-secondary); }
       .youth-prompt[hidden], .youth-indicators-grid[hidden] { display: none; }
+      .home-link { position: absolute; top: 0.4rem; left: 0; text-decoration: none; }
+      @media (max-width: 640px) { .home-link { position: static; display: inline-flex; margin-bottom: 0.5rem; } }
     </style>
   </head>
 
   <body>
     <div class="container">
       <header>
+        <a class="theme-toggle home-link" href="https://msoaresfurtado.com/" title="Back to msoaresfurtado.com">&larr; msoaresfurtado.com</a>
         <div class="header-tools">
         <button class="theme-toggle" id="reset-layout" type="button" onclick="resetPanelLayout()" hidden title="Put the panels back in their original places">Reset layout</button>
         <button class="theme-toggle" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch between light and dark mode">
@@ -3872,6 +3875,107 @@ function displayCMD(candidates, target) {
     }
   }
 
+  // ---- Planet fallback: SIMBAD (Sesame) + Open Exoplanet Catalogue (raw.githubusercontent.com allows CORS) ----
+  const PLANET_HOST_PREFIX = /^(K2|Kepler|KOI|TOI|WASP|HAT-P|HATS|KELT|NGTS|XO|TrES|Qatar|CoRoT|TRAPPIST|HD|HIP|GJ|LHS|LTT|Wolf|Ross|LP|TIC|EPIC|HR|WD|Gliese|Kepler|K2)[\s-]/;
+
+  async function sesameXml(name, opts = '-ox') {
+    for (const base of SESAME_MIRRORS) {
+      try {
+        const url = base.replace('-oxpI', opts) + encodeURIComponent(name);
+        const r = await fetchWithTimeout(url, {}, 8000);
+        if (!r.ok) continue;
+        return new DOMParser().parseFromString(await r.text(), 'text/xml');
+      } catch (e) { /* next mirror */ }
+    }
+    return null;
+  }
+
+  async function planetHostCandidates() {
+    const names = new Set();
+    const add = n => { if (n) names.add(String(n).replace(/\s+/g, ' ').trim()); };
+    add(targetData._resolvedName);
+    const typed = document.getElementById('target-id').value.trim();
+    if (typed && !/^\d+$/.test(typed)) add(typed.replace(/\s*[b-i]$/, ''));
+    const xml = await sesameXml(`Gaia DR3 ${targetData.source_id}`, '-oxpI');
+    let reached = !!xml;
+    if (xml) {
+      const r = [...xml.querySelectorAll('Resolver')].find(n => n.querySelector('jradeg'));
+      if (r) {
+        add(r.querySelector('oname')?.textContent);
+        [...r.querySelectorAll('alias')].map(a => a.textContent.replace(/\s+/g, ' ').trim())
+          .filter(a => PLANET_HOST_PREFIX.test(a)).forEach(add);
+      }
+    }
+    return { names: [...names].slice(0, 14), reached };
+  }
+
+  async function isSimbadPlanet(name) {
+    const xml = await sesameXml(name);
+    if (!xml) return { reached: false, planet: false };
+    const r = [...xml.querySelectorAll('Resolver')].find(n => n.querySelector('otype'));
+    return { reached: true, planet: !!r && /^Pl$/.test(r.querySelector('otype').textContent.trim()) };
+  }
+
+  async function fetchOEC(name) {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/master/systems/${encodeURIComponent(name)}.xml`,
+        { signal: AbortSignal.timeout(10000), credentials: 'omit' });
+      if (!r.ok) return null;
+      const doc = new DOMParser().parseFromString(await r.text(), 'text/xml');
+      const star = doc.querySelector('star');
+      if (!star) return null;
+      const num = (el, sel) => { const v = parseFloat(el.querySelector(':scope > ' + sel)?.textContent); return Number.isFinite(v) ? v : null; };
+      const planets = [...star.querySelectorAll(':scope > planet')].filter(p => {
+        const lists = [...p.querySelectorAll(':scope > list')].map(l => l.textContent);
+        return lists.length === 0 || lists.some(l => /Confirmed/i.test(l));
+      });
+      return planets.map(p => ({
+        hostname: name,
+        pl_name: p.querySelector(':scope > name')?.textContent.trim(),
+        pl_orbper: num(p, 'period'),
+        pl_orbsmax: num(p, 'semimajoraxis'),
+        pl_rade: num(p, 'radius') != null ? num(p, 'radius') * 11.209 : null,
+        pl_bmasse: num(p, 'mass') != null ? num(p, 'mass') * 317.83 : null,
+        disc_year: num(p, 'discoveryyear'),
+        st_rad: num(star, 'radius'),
+        st_teff: num(star, 'temperature')
+      }));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function planetsFromSimbadAndOEC() {
+    const { names, reached: sesameUp } = await planetHostCandidates();
+    let reached = sesameUp;
+    // Which host name carries planets in SIMBAD? Probe "<name> b" for every candidate at once.
+    const probes = await Promise.all(names.map(async n => ({ n, ...(await isSimbadPlanet(`${n} b`)) })));
+    reached = reached || probes.some(p => p.reached);
+    const hostName = probes.find(p => p.planet)?.n || null;
+    let simbadPlanets = [];
+    if (hostName) {
+      const letters = ['b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
+      const checks = await Promise.all(letters.map(async l => ((await isSimbadPlanet(`${hostName} ${l}`)).planet ? `${hostName} ${l}` : null)));
+      simbadPlanets = checks.filter(Boolean);
+    }
+    // Parameters from the Open Exoplanet Catalogue
+    const oecNames = hostName ? [hostName, ...names.filter(n => n !== hostName)] : names;
+    let oecRows = null;
+    for (const n of oecNames.slice(0, 6)) {
+      oecRows = await fetchOEC(n);
+      if (oecRows && oecRows.length) { reached = true; break; }
+    }
+    if (oecRows && oecRows.length) {
+      const have = new Set(oecRows.map(r => r.pl_name.replace(/\s+/g, ' ')));
+      simbadPlanets.filter(n => !have.has(n)).forEach(n => oecRows.push({ hostname: hostName, pl_name: n }));
+      return { rows: oecRows, source: 'oec', reached };
+    }
+    if (simbadPlanets.length) {
+      return { rows: simbadPlanets.map(n => ({ hostname: hostName, pl_name: n })), source: 'simbad', reached };
+    }
+    return { rows: [], source: null, reached };
+  }
+
   async function checkExoplanetArchive() {
     if (!targetData) return;
 
@@ -3883,6 +3987,7 @@ function displayCMD(candidates, target) {
 
     try {
       let data = [];
+      let nasaReached = false;
       const selectFields = 'hostname,pl_name,pl_rade,pl_bmasse,pl_orbper,pl_orbsmax,st_rad,st_teff,disc_year';
 
       // Try coordinate search first
@@ -3892,7 +3997,8 @@ function displayCMD(candidates, target) {
         const url = `https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+${selectFields}+FROM+pscomppars+WHERE+1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',${targetData.ra},${targetData.dec},${radius}))&format=json`;
 
         try {
-          const result = await fetchWithCORSProxy(url, 25000);
+          const result = await fetchWithCORSProxy(url, 15000);
+          if (result !== null) nasaReached = true;
           if (result && result.length > 0) data = result;
         } catch (e) {
           console.log('[Exoplanet] Coordinate search failed:', e.message);
@@ -3905,11 +4011,22 @@ function displayCMD(candidates, target) {
         const url = `https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=SELECT+${selectFields}+FROM+pscomppars+WHERE+gaia_id='Gaia+DR3+${targetData.source_id}'&format=json`;
 
         try {
-          const result = await fetchWithCORSProxy(url, 25000);
+          const result = await fetchWithCORSProxy(url, 15000);
+          if (result !== null) nasaReached = true;
           if (result && result.length > 0) data = result;
         } catch (e) {
           console.log('[Exoplanet] Gaia ID search failed:', e.message);
         }
+      }
+
+      // NASA's archive refuses direct browser requests, and the public proxies often fail.
+      // Fall back to SIMBAD (via Sesame) for which planets exist and the Open Exoplanet Catalogue for parameters.
+      let planetSource = 'nasa';
+      let fallbackReached = false;
+      if (data.length === 0) {
+        const fb = await planetsFromSimbadAndOEC();
+        fallbackReached = fb.reached;
+        if (fb.rows.length > 0) { data = fb.rows; planetSource = fb.source; }
       }
 
       if (data && data.length > 0) {
@@ -3942,6 +4059,7 @@ function displayCMD(candidates, target) {
               </svg>
             </div>
             <div id="exoplanet-details">
+              ${planetSource === 'nasa' ? '' : `<div class="resolve-note" style="margin:0 0 0.5rem;">The NASA Exoplanet Archive did not answer, so this list comes from ${planetSource === 'oec' ? 'SIMBAD and the <a href="https://www.openexoplanetcatalogue.com/" target="_blank">Open Exoplanet Catalogue</a>' : 'SIMBAD (names only; no orbital parameters available)'}. Check the archive link below for the current adopted values.</div>`}
               <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.5rem;">
                 T<sub>eff</sub> = ${st_teff ? st_teff.toFixed(0) + ' K' : 'N/A'} |
                 R<sub>★</sub> = ${st_rad ? st_rad.toFixed(3) + ' R☉' : 'N/A'}
@@ -3993,7 +4111,11 @@ function displayCMD(candidates, target) {
         container.innerHTML = html;
       } else {
         exoplanetData = null;
-        container.innerHTML = `<div style="padding:0.5rem; font-size:0.85rem; color:var(--text-muted);">No confirmed exoplanets found in NASA Exoplanet Archive</div>`;
+        container.innerHTML = nasaReached
+          ? `<div style="padding:0.5rem; font-size:0.85rem; color:var(--text-muted);">No confirmed exoplanets found in the NASA Exoplanet Archive.</div>`
+          : fallbackReached
+            ? `<div style="padding:0.5rem; font-size:0.85rem; color:var(--text-muted);">No planets listed in SIMBAD or the Open Exoplanet Catalogue. The NASA Exoplanet Archive did not answer, so <a href="https://exoplanetarchive.ipac.caltech.edu/cgi-bin/TblView/nph-tblView?app=ExoTbls&config=PSCompPars" target="_blank">check it directly</a> to be sure.</div>`
+            : `<div style="padding:0.5rem; font-size:0.85rem; color:var(--warning);">Could not check for planets: the NASA Exoplanet Archive and SIMBAD did not answer. Try again shortly.</div>`;
       }
     } catch (e) {
       console.error('Exoplanet Archive error:', e);
