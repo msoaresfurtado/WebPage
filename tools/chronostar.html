@@ -1087,6 +1087,8 @@ DATA SOURCES:
       .panel-drop-marker { height: 0; border-top: 2px dashed var(--accent-cyan); border-radius: 2px; margin: -0.5rem 0; }
       .panel-column { min-height: 60px; }
       @media (max-width: 640px) { .header-tools { position: static; margin-top: 0.5rem; justify-content: center; } }
+      .youth-prompt { margin: 2px 0; font-size: 0.88rem; color: var(--text-secondary); }
+      .youth-prompt[hidden], .youth-indicators-grid[hidden] { display: none; }
     </style>
   </head>
 
@@ -1282,29 +1284,27 @@ DATA SOURCES:
                 </span>
               </div>
               <div class="panel-body">
-                <div class="youth-indicators-grid" id="youth-indicators-grid">
+                <p class="youth-prompt" id="youth-prompt">Lithium, rotation, activity and X-ray measurements are not loaded yet.
+                  <a href="#" onclick="searchYouthIndicators(); return false;">Search the catalogs</a></p>
+                <div class="youth-indicators-grid" id="youth-indicators-grid" hidden>
                   <div class="youth-indicator-panel li-panel">
                     <h4>EW(Li) and A(Li) - Lithium</h4>
                     <div class="youth-indicator-values" id="li-values">
-                      <div class="no-data">Click "Youth Indicators" above to search</div>
                     </div>
                   </div>
                   <div class="youth-indicator-panel prot-panel">
                     <h4>P<sub>rot</sub> - Rotation</h4>
                     <div class="youth-indicator-values" id="rotation-results">
-                      <div class="no-data">Click "Youth Indicators" above to search</div>
                     </div>
                   </div>
                   <div class="youth-indicator-panel rhk-panel">
                     <h4>log(R'<sub>HK</sub>) - Activity</h4>
                     <div class="youth-indicator-values" id="rhk-results">
-                      <div class="no-data">Click "Youth Indicators" above to search</div>
                     </div>
                   </div>
                   <div class="youth-indicator-panel lx-panel">
                     <h4>log(L<sub>X</sub>) - X-ray</h4>
                     <div class="youth-indicator-values" id="lx-results">
-                      <div class="no-data">Click "Youth Indicators" above to search</div>
                     </div>
                   </div>
                 </div>
@@ -2534,7 +2534,7 @@ DATA SOURCES:
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg>
         VizieR
       </a>
-      <a href="https://heasarc.gsfc.nasa.gov/wsgi-scripts/TESS/TESS-point_Web_Tool/TESS-point_Web_Tool/wtv_v2.0.py/?ra=${target.ra}&dec=${target.dec}" target="_blank" class="external-link">
+      <a href="#" onclick="openTessPoint(); return false;" class="external-link" title="Open TESS-point results for this star">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
         TESS-point
       </a>
@@ -3816,6 +3816,8 @@ function displayCMD(candidates, target) {
   async function searchYouthIndicators() {
     if (!targetData) return;
 
+    document.getElementById('youth-prompt').hidden = true;
+    document.getElementById('youth-indicators-grid').hidden = false;
     document.getElementById('li-values').innerHTML = '<div class="no-data">Searching...</div>';
     document.getElementById('rotation-results').innerHTML = '<div class="no-data">Searching...</div>';
     document.getElementById('rhk-results').innerHTML = '<div class="no-data">Searching...</div>';
@@ -4007,6 +4009,24 @@ function displayCMD(candidates, target) {
       btn.disabled = false;
       btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg> Check Exoplanets`;
     }
+  }
+
+  // TESS-point only accepts form posts; submit its RA/Dec form in a new tab so the results open directly.
+  // (Its TIC form resolves through MAST, which fails whenever MAST is down; coordinates always work.)
+  function openTessPoint() {
+    if (!targetData) return;
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.target = '_blank';
+    form.action = 'https://heasarc.gsfc.nasa.gov/wsgi-scripts/TESS/TESS-point_Web_Tool/TESS-point_Web_Tool/wtv_v2.0.py/RADec_result';
+    for (const [name, value] of [['ra', targetData.ra.toFixed(6)], ['dec', targetData.dec.toFixed(6)]]) {
+      const input = document.createElement('input');
+      input.type = 'hidden'; input.name = name; input.value = value;
+      form.appendChild(input);
+    }
+    document.body.appendChild(form);
+    form.submit();
+    form.remove();
   }
 
   async function searchTESSSectors() {
@@ -4227,7 +4247,7 @@ function displayCMD(candidates, target) {
         html += `<div style="margin-top:0.5rem; font-size:0.85rem;">
           <span style="color:var(--text-muted);">Sectors:</span>
           ${mastReached ? 'none found in MAST' : '<span style="color:var(--warning);">MAST did not answer, so the sector list is unavailable.</span>'}
-          <a href="https://heasarc.gsfc.nasa.gov/wsgi-scripts/TESS/TESS-point_Web_Tool/TESS-point_Web_Tool/wtv_v2.0.py/?ra=${ra}&dec=${dec}" target="_blank"
+          <a href="#" onclick="openTessPoint(); return false;"
              style="color:var(--accent-cyan); margin-left:0.5rem;">Check TESS-point →</a>
         </div>`;
       }
@@ -4323,10 +4343,9 @@ function displayCMD(candidates, target) {
       document.getElementById('tess-info-container').innerHTML = '';
       document.getElementById('exoplanet-alert').innerHTML = '';
 
-      document.getElementById('li-values').innerHTML = '<div class="no-data">Click "Youth Indicators" above to search</div>';
-      document.getElementById('rotation-results').innerHTML = '<div class="no-data">Click "Youth Indicators" above to search</div>';
-      document.getElementById('rhk-results').innerHTML = '<div class="no-data">Click "Youth Indicators" above to search</div>';
-      document.getElementById('lx-results').innerHTML = '<div class="no-data">Click "Youth Indicators" above to search</div>';
+      ['li-values', 'rotation-results', 'rhk-results', 'lx-results'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+      document.getElementById('youth-indicators-grid').hidden = true;
+      document.getElementById('youth-prompt').hidden = false;
       document.getElementById('gyro-panel').style.display = 'none';
       vizierYouthData = { ewli: [], prot: [], rhk: [], lx: [] };
       ticInfo = null;
