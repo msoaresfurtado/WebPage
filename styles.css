@@ -219,26 +219,26 @@ a:visited {
 .join-section {
     background: linear-gradient(135deg, #f9f6ef 0%, #f5efe3 100%);
     border-radius: 8px;
-    padding: 22px 26px;
-    margin: 28px 0;
+    padding: 14px 20px;
+    margin: 20px 0;
     border: 1px solid var(--accent-color);
 }
 .join-section h2 {
     font-family: var(--serif);
     font-size: 1.3em;
     color: var(--accent-color);
-    margin: 0 0 12px 0;
+    margin: 0 0 6px 0;
 }
 .join-section p {
-    margin: 0 0 8px 0;
+    margin: 0 0 6px 0;
     font-size: 0.93em;
 }
 .join-section ul {
-    margin: 8px 0;
+    margin: 4px 0 6px;
     padding-left: 20px;
 }
 .join-section li {
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-size: 0.93em;
 }
 .join-cta {
