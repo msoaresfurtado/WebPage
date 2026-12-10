@@ -3750,8 +3750,32 @@ function displayCMD(candidates, target) {
     const rhkPatterns = ['logR.*HK', 'log_?R.*HK', "logR'HK", 'RHK', 'logRMW'];
     const lxPatterns  = ['^Lx$', '^L_?[Xx]', '^logLx', 'LX',];
 
+    // 0) Quick health checks so an outage is reported in seconds instead of after every timeout
+    const [coneUp, tapUp] = await Promise.all([
+      (async () => {
+        try {
+          const r = await fetch(`https://vizier.cds.unistra.fr/viz-bin/conesearch/J/A+A/450/993/table2?RA=${ra}&DEC=${dec}&SR=${radius}&VERB=1`, { signal: AbortSignal.timeout(10000) });
+          const t = await r.text();
+          return r.ok && /<VOTABLE/i.test(t) && !/QUERY_STATUS"\s+value="ERROR|not currently reachable/i.test(t);
+        } catch { return false; }
+      })(),
+      (async () => {
+        try {
+          const r = await fetch('https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ REQUEST: 'doQuery', LANG: 'ADQL', FORMAT: 'json', QUERY: 'SELECT TOP 0 * FROM "J/ApJS/211/24/table1"' }),
+            signal: AbortSignal.timeout(10000)
+          });
+          return r.ok;
+        } catch { return false; }
+      })()
+    ]);
+
     // 1) Rotation periods (TAP) — now part of the same pipeline
-    try {
+    if (!tapUp) {
+      results.status.prot = { queried: 1, failed: 1 };
+    } else try {
       const rotData = await searchRotationPeriods(ra, dec); // returns {results, gaiaRotationIgnored}
       results.protMeta.gaiaRotationIgnored = !!rotData?.gaiaRotationIgnored;
 
@@ -3770,7 +3794,7 @@ function displayCMD(candidates, target) {
 
     // 2) Other youth indicators via conesearch (Li, R'HK, Lx) - PARALLEL
     const catalogPromises = catalogs.map(async (cat) => {
-      const result = await queryVizierCatalog(cat.catalog, cat.label);
+      const result = coneUp ? await queryVizierCatalog(cat.catalog, cat.label) : { failed: true };
       return { cat, result };
     });
 
@@ -3828,6 +3852,7 @@ function displayCMD(candidates, target) {
       if (f > 0) return `<div class="no-data">No measurements found in the catalogs that answered (${f} of ${q} did not respond).</div>`;
       return '<div class="no-data">No measurements found</div>';
     }
+    if (f > 0 && f >= q) return '<div class="no-data youth-partial">VizieR did not respond, so its catalogs were not searched.</div>';
     return f > 0 ? `<div class="no-data youth-partial">${f} of ${q} VizieR catalogs did not respond.</div>` : '';
   }
 
