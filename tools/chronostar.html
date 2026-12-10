@@ -997,6 +997,7 @@ DATA SOURCES:
       .youth-indicator-panel:first-child { border-top: none; padding-top: 2px; }
       .youth-indicators-grid { gap: 4px; }
       .no-data { text-align: left; padding: 4px 0; font-size: 0.9rem; }
+      .no-data.youth-partial { font-size: 0.75rem; font-style: italic; }
       .youth-indicator-panel h4 { font-family: var(--serif); font-weight: 600; }
       .youth-item { background: var(--bg-input); border: 1px solid var(--border-color); border-radius: 3px; }
       .data-table th { font-family: var(--serif); background: var(--bg-tertiary); color: var(--accent-cyan); }
@@ -1634,7 +1635,17 @@ DATA SOURCES:
         ewli: [{ value: 71.2, error: 6.9, source: 'Vowell+2025', url: 'https://arxiv.org/abs/2501.09795', isALi: false }]
       },
       'TOI 5882': { aliasOf: 'TOI-5882' },
-      'TOI5882': { aliasOf: 'TOI-5882' }
+      'TOI5882': { aliasOf: 'TOI-5882' },
+      'HD 63433': {
+        gaiaDr3: '875071278432954240',
+        ewli: [{ value: 2.5, error: 0.2, source: 'Capistrant+2024', url: 'https://doi.org/10.3847/1538-3881/ad1483', isALi: true }],
+        prot: [{ value: 6.45, error: 0.05, source: 'Mann+2020', url: 'https://doi.org/10.3847/1538-3881/abae64' }],
+        rhk: [{ value: -4.39, error: 0.05, source: 'Mann+2020', url: 'https://doi.org/10.3847/1538-3881/abae64' }],
+        lx: [{ value: 29.42, error: 0.13, source: 'Mann+2020 (from L<sub>X</sub>/L<sub>bol</sub>)', url: 'https://doi.org/10.3847/1538-3881/abae64' }]
+      },
+      'TOI-1726': { aliasOf: 'HD 63433' },
+      'HIP 38228': { aliasOf: 'HD 63433' },
+      'TIC 130181866': { aliasOf: 'HD 63433' }
     };
 
     // =========================
@@ -3064,7 +3075,8 @@ function displayCMD(candidates, target) {
       const response = await fetch(tapUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params
+        body: params,
+        signal: AbortSignal.timeout(20000)
       });
 
       if (!response.ok) return [];
@@ -3203,12 +3215,13 @@ function displayCMD(candidates, target) {
           const schemaResp = await fetch(tapUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: schemaParams
+            body: schemaParams,
+            signal: AbortSignal.timeout(25000)
           });
 
           if (!schemaResp.ok) {
-            console.log(`[Rotation] ${cat.name}: Table not found in TAP`);
-            return null;
+            console.log(`[Rotation] ${cat.name}: TAP answered HTTP ${schemaResp.status}`);
+            return { failed: schemaResp.status >= 500 };
           }
 
           const schemaData = await schemaResp.json();
@@ -3236,7 +3249,7 @@ function displayCMD(candidates, target) {
 
           if (!raCol || !decCol) {
             console.log(`[Rotation] ${cat.name}: Could not find RA/Dec columns`);
-            return null;
+            return { failed: false };
           }
 
           // Now do the actual spatial query
@@ -3256,19 +3269,20 @@ function displayCMD(candidates, target) {
           const response = await fetch(tapUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: params
+            body: params,
+            signal: AbortSignal.timeout(25000)
           });
 
           if (!response.ok) {
             console.log(`[Rotation] ${cat.name}: Spatial query failed`);
-            return null;
+            return { failed: response.status >= 500 };
           }
 
           const data = await response.json();
 
           if (!data.data || data.data.length === 0) {
             console.log(`[Rotation] ${cat.name}: No match within 5"`);
-            return null;
+            return { failed: false };
           }
 
           const row = data.data[0];
@@ -3284,15 +3298,15 @@ function displayCMD(candidates, target) {
             console.log(`[Rotation] ${cat.name}: Period = ${period} d`);
 
             if (!isNaN(period) && period > 0.1 && period < 200) {
-              return { period, cat, tableName };
+              return { period, cat, tableName, failed: false };
             }
           } else {
             console.log(`[Rotation] ${cat.name}: Period column not found or null`);
           }
-          return null;
+          return { failed: false };
         } catch (err) {
           console.warn(`[Rotation] ${cat.name} (${tableName}) error:`, err.message);
-          return null;
+          return { failed: true };
         }
       }
 
@@ -3301,8 +3315,10 @@ function displayCMD(candidates, target) {
       const queryResults = await Promise.allSettled(tableQueries.map(cat => queryRotationTable(cat)));
 
       // 4) Collect results
+      let failedCount = 0;
       for (const settled of queryResults) {
-        if (settled.status !== 'fulfilled' || !settled.value) continue;
+        if (settled.status !== 'fulfilled' || !settled.value || settled.value.failed) { failedCount++; continue; }
+        if (settled.value.period == null) continue;
 
         const { period, cat, tableName } = settled.value;
 
@@ -3319,7 +3335,7 @@ function displayCMD(candidates, target) {
       }
 
       console.log(`[Rotation] Final results:`, results);
-      return { results, gaiaRotationIgnored };
+      return { results, gaiaRotationIgnored, queried: tableQueries.length, failed: failedCount };
     }
 
     function displayRotationResults(rotData) {
@@ -3628,12 +3644,14 @@ function displayCMD(candidates, target) {
 
   function getManualYouthData(targetData) {
     const results = { ewli: [], prot: [], rhk: [], lx: [] };
-    if (!targetData?._resolvedName) return results;
+    if (!targetData) return results;
 
-    const name = targetData._resolvedName;
-    let entry = manualYouthData[name];
+    const name = targetData._resolvedName || '';
+    const gaiaId = targetData.source_id != null ? String(targetData.source_id) : null;
+    let entry = gaiaId ? Object.values(manualYouthData).find(e => e.gaiaDr3 === gaiaId) : null;
+    if (!entry && name) entry = manualYouthData[name];
 
-    if (!entry) {
+    if (!entry && name) {
       const normalized = name.replace(/[-\s]+/g, '-').toUpperCase();
       const key = Object.keys(manualYouthData).find(k => k.replace(/[-\s]+/g, '-').toUpperCase() === normalized);
       if (key) entry = manualYouthData[key];
@@ -3652,7 +3670,8 @@ function displayCMD(candidates, target) {
       prot: [],
       rhk: [],
       lx: [],
-      protMeta: { gaiaRotationIgnored: false }
+      protMeta: { gaiaRotationIgnored: false },
+      status: { ewli: { queried: 0, failed: 0 }, prot: { queried: 0, failed: 0 }, rhk: { queried: 0, failed: 0 }, lx: { queried: 0, failed: 0 } }
     };
 
     const radius = 5 / 3600;
@@ -3660,18 +3679,24 @@ function displayCMD(candidates, target) {
     async function queryVizierCatalog(catalog, label) {
       const url = `https://vizier.cds.unistra.fr/viz-bin/conesearch/${catalog}?RA=${ra}&DEC=${dec}&SR=${radius}&VERB=3`;
       try {
-        const response = await fetch(url);
-        if (!response.ok) return null;
+        const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
+        if (!response.ok) return { failed: response.status >= 500 || response.status === 0 };
 
         const text = await response.text();
         const parser = new DOMParser();
         const xml = parser.parseFromString(text, 'text/xml');
 
+        // VizieR answers HTTP 200 with an HTML or VOTable error page when its database is down
+        const errInfo = xml.querySelector('INFO[name="QUERY_STATUS"][value="ERROR"]');
+        if (!xml.querySelector('VOTABLE') || errInfo || /not currently reachable|VOTable Error/i.test(text.slice(0, 2000))) {
+          return { failed: true };
+        }
+
         const fields = xml.querySelectorAll('FIELD');
         const metadata = Array.from(fields).map(f => ({ name: f.getAttribute('name') || f.getAttribute('ID') }));
 
         const trs = xml.querySelectorAll('TABLEDATA TR');
-        if (trs.length === 0) return null;
+        if (trs.length === 0) return { failed: false, rows: [] };
 
         const rows = Array.from(trs).map(tr =>
           Array.from(tr.querySelectorAll('TD')).map(td => {
@@ -3681,9 +3706,9 @@ function displayCMD(candidates, target) {
           })
         );
 
-        return { metadata, rows, label };
+        return { metadata, rows, label, failed: false };
       } catch {
-        return null;
+        return { failed: true };
       }
     }
 
@@ -3730,6 +3755,7 @@ function displayCMD(candidates, target) {
       const rotData = await searchRotationPeriods(ra, dec); // returns {results, gaiaRotationIgnored}
       results.protMeta.gaiaRotationIgnored = !!rotData?.gaiaRotationIgnored;
 
+      results.status.prot = { queried: rotData?.queried || 0, failed: rotData?.failed || 0 };
       const rotResults = rotData?.results || [];
       // Convert to the same shape used elsewhere: {value, source, catalog}
       results.prot = rotResults.map(r => ({
@@ -3739,6 +3765,7 @@ function displayCMD(candidates, target) {
       }));
     } catch (e) {
       console.warn('[Youth] rotation TAP query failed:', e);
+      results.status.prot = { queried: 1, failed: 1 };
     }
 
     // 2) Other youth indicators via conesearch (Li, R'HK, Lx) - PARALLEL
@@ -3749,10 +3776,15 @@ function displayCMD(candidates, target) {
 
     const catalogResults = await Promise.allSettled(catalogPromises);
 
-    for (const settled of catalogResults) {
-      if (settled.status !== 'fulfilled' || !settled.value.result) continue;
+    const statusKey = { li: 'ewli', rhk: 'rhk', lx: 'lx' };
+    catalogs.forEach(c => results.status[statusKey[c.type]].queried++);
 
+    for (const settled of catalogResults) {
+      if (settled.status !== 'fulfilled') continue;
       const { cat, result } = settled.value;
+      if (!result || result.failed) { results.status[statusKey[cat.type]].failed++; continue; }
+      if (!result.rows || result.rows.length === 0) continue;
+
       const { metadata, rows, label } = result;
       const row = rows[0];
 
@@ -3789,7 +3821,18 @@ function displayCMD(candidates, target) {
     return results;
   }
 
+  function youthStatusHTML(st, hasResults) {
+    const q = st?.queried || 0, f = st?.failed || 0;
+    if (!hasResults) {
+      if (q > 0 && f >= q) return '<div class="no-data">Not searched: VizieR did not respond. Try again later.</div>';
+      if (f > 0) return `<div class="no-data">No measurements found in the catalogs that answered (${f} of ${q} did not respond).</div>`;
+      return '<div class="no-data">No measurements found</div>';
+    }
+    return f > 0 ? `<div class="no-data youth-partial">${f} of ${q} VizieR catalogs did not respond.</div>` : '';
+  }
+
   function displayYouthIndicators(data) {
+    const st = data?.status || {};
     const manualData = getManualYouthData(targetData);
     const mergedData = {
       ewli: [...manualData.ewli, ...data.ewli],
@@ -3806,17 +3849,17 @@ function displayCMD(candidates, target) {
       } else {
         return `<div class="youth-item"><span class="value li-color">EW(Li) = ${m.value.toFixed(1)}${errorStr} mÅ</span>${sourceLink}</div>`;
       }
-    }).join('') : '<div class="no-data">No measurements found</div>';
-    document.getElementById('li-values').innerHTML = liHTML;
+    }).join('') : '';
+    document.getElementById('li-values').innerHTML = liHTML + youthStatusHTML(st.ewli, mergedData.ewli.length > 0);
 
     const rotHTML = mergedData.prot.length > 0
       ? mergedData.prot.map(m => `
           <div class="youth-item">
-            <span class="value prot-color">${m.value.toFixed(3)} d</span>
+            <span class="value prot-color">${m.value.toFixed(m.error ? 2 : 3)}${m.error ? ` ± ${m.error.toFixed(2)}` : ''} d</span>
             ${m.url ? `<a href="${m.url}" target="_blank" class="source">${m.source}</a>` : vizierLink(m.catalog, m.source)}
           </div>
         `).join('')
-      : '<div class="no-data">No measurements found</div>';
+      : '';
 
     // Append Gaia-ignored note if applicable
     const gaiaIgnored = !!data?.protMeta?.gaiaRotationIgnored;
@@ -3826,7 +3869,7 @@ function displayCMD(candidates, target) {
       </div>
     ` : '';
 
-    document.getElementById('rotation-results').innerHTML = rotHTML + ignoredNote;
+    document.getElementById('rotation-results').innerHTML = rotHTML + youthStatusHTML(st.prot, mergedData.prot.length > 0) + ignoredNote;
 
     // Gyro plot: show all distinct periods
     if (mergedData.prot.length > 0 && targetData?.teff_gspphot) {
@@ -3837,19 +3880,19 @@ function displayCMD(candidates, target) {
 
     const rhkHTML = mergedData.rhk.length > 0 ? mergedData.rhk.map(m => `
       <div class="youth-item">
-        <span class="value rhk-color">${m.value.toFixed(3)}</span>
+        <span class="value rhk-color">${m.value.toFixed(m.error ? 2 : 3)}${m.error ? ` ± ${m.error.toFixed(2)}` : ''}</span>
         ${m.url ? `<a href="${m.url}" target="_blank" class="source">${m.source}</a>` : vizierLink(m.catalog, m.source)}
       </div>
-    `).join('') : '<div class="no-data">No measurements found</div>';
-    document.getElementById('rhk-results').innerHTML = rhkHTML;
+    `).join('') : '';
+    document.getElementById('rhk-results').innerHTML = rhkHTML + youthStatusHTML(st.rhk, mergedData.rhk.length > 0);
 
     const lxHTML = mergedData.lx.length > 0 ? mergedData.lx.map(m => `
       <div class="youth-item">
-        <span class="value lx-color">${m.value.toFixed(2)}</span>
+        <span class="value lx-color">${m.value.toFixed(2)}${m.error ? ` ± ${m.error.toFixed(2)}` : ''}</span>
         ${m.url ? `<a href="${m.url}" target="_blank" class="source">${m.source}</a>` : vizierLink(m.catalog, m.source)}
       </div>
-    `).join('') : '<div class="no-data">No measurements found</div>';
-    document.getElementById('lx-results').innerHTML = lxHTML;
+    `).join('') : '';
+    document.getElementById('lx-results').innerHTML = lxHTML + youthStatusHTML(st.lx, mergedData.lx.length > 0);
   }
 
   async function searchYouthIndicators() {
